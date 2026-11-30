@@ -53,6 +53,12 @@ EXCLUDE_KEYWORDS = (
 )
 
 
+def is_flv(url: str) -> bool:
+    """FLV 直播流判定：.flv 扩展名或凤凰官方签名入口（phenix.php 302 到 FLV）。"""
+    u = url.lower()
+    return ".flv" in u or "phenix.php" in u
+
+
 def is_live_channel(name: str) -> bool:
     return not any(k in name for k in EXCLUDE_KEYWORDS)
 
@@ -135,23 +141,28 @@ def ffprobe_ok() -> bool:
         return False
 
 
-def http_alive(url: str) -> bool:
-    """快速 HTTP 预筛：2.5s 内能拿到 m3u8 文本才算活链，避免每死链都等 ffprobe 15s 超时。"""
+def http_alive(url: str, ua: str = None) -> bool:
+    """快速 HTTP 预筛：2.5s 内拿到 m3u8(#EXTM3U) 或 FLV(FLV) 才算活链。
+
+    凤凰官方源是 FLV 直播流；部分源还必须带上游 UA（如 iPhone）才肯跳转——
+    两者缺一都会把可播源误判成死链。
+    """
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": HTTP_UA})
+        req = urllib.request.Request(url, headers={"User-Agent": ua or HTTP_UA})
         with urllib.request.urlopen(req, timeout=2.5) as r:
-            head = r.read(64)
-        return head.lstrip()[:7].lower() == b"#extm3u"
+            head = r.read(8)
+        return head.lstrip()[:7].lower() == b"#extm3u" or head[:3] == b"FLV"
     except Exception:
         return False
 
 
-def probe(url: str):
+def probe(url: str, ua: str = None):
     """ffprobe 真拉流，返回真实分辨率；失败返回 None。先 HTTP 预筛砍死链。"""
-    if not http_alive(url):
+    if not http_alive(url, ua):
         return None
     cmd = [
         "ffprobe", "-v", "error",
+        "-user_agent", ua or HTTP_UA,
         "-rw_timeout", str(PROBE_TIMEOUT * 1_000_000),
         "-select_streams", "v:0",
         "-show_entries", "stream=codec_name,width,height",
@@ -189,6 +200,7 @@ def parse_plain_m3u8(text: str, group: str):
             m_grp = re.search(r'group-title="([^"]*)"', attr)
             raw = (m_name.group(1) if m_name else "") or title.strip()
             res = re.search(r"\[(\d{3,4})\]", raw)
+            ua_m = re.search(r'http-user-agent="([^"]*)"', attr)
             pending = {
                 "raw": raw,
                 "name": clean_name(re.sub(r"\[[^\]]*\]", "", raw).strip() or title.strip()),
@@ -196,6 +208,8 @@ def parse_plain_m3u8(text: str, group: str):
                 "height": int(res.group(1)) if res else 0,
                 "verified": True,
                 "rt_ms": 9999,
+                # 上游声明的 UA（如凤凰官方 FLV 需 iPhone UA）探测与输出都要带
+                "ua": ua_m.group(1) if ua_m else None,
                 # 上游分组名只留作点播过滤判断，不参与输出分组（输出统一重新归类）
                 "src_group": (m_grp.group(1) if m_grp else "") or "",
                 "group": "auto",
@@ -215,7 +229,7 @@ def pick_best_for_channel(channel: str, candidates: list, stats: dict):
             break
         tried += 1
         stats["probes"] += 1
-        real = probe(c["url"])
+        real = probe(c["url"], c.get("ua"))
         if real is None:
             stats["probe_fail"] += 1
             continue
@@ -242,7 +256,7 @@ def pick_h264_fallback(candidates: list, main: dict, stats: dict):
             break
         tried += 1
         stats["probes"] += 1
-        real = probe(c["url"])
+        real = probe(c["url"], c.get("ua"))
         if real is None or real["h"] < MIN_HEIGHT:
             continue
         if real["codec"] in ("h264", "avc", "h264_v4l2m2m"):
@@ -265,9 +279,12 @@ def write_outputs(picked: list, lowres_names: list, stats: dict, source_date: st
     order = {"央视": 0, "卫视": 1, "付费": 2}
     for it in sorted(picked, key=lambda x: (order.get(x["group"], 9), x["channel"])):
         lines.append(
-            '#EXTINF:-1 tvg-name="{name}[{h}][{codec}]{fb}" group-title="{group}",{name}'.format(
+            '#EXTINF:-1 tvg-name="{name}[{h}][{codec}]{fb}{fmt}"{ua} group-title="{group}",{name}'.format(
                 name=it["name"], h=it["real_h"], codec=it["codec"].upper(), group=it["group"],
-                fb="[FB]" if it.get("is_fallback") else ""
+                fb="[FB]" if it.get("is_fallback") else "",
+                # FLV 容器标记：app 端按 ProgresiveMediaSource 播放（HLS 则是 m3u8）
+                fmt="[FLV]" if is_flv(it["url"]) else "",
+                ua=(' http-user-agent="%s"' % it["ua"]) if it.get("ua") else ""
             )
         )
         lines.append(it["url"])
