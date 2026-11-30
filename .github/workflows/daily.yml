@@ -1,0 +1,59 @@
+name: 每日频道最优源筛选
+
+# 每天 UTC 22:00（北京时间 06:00）运行：
+# best-fan/iptv-sources 每天 05:26 左右更新 status m3u8，等它更新完再跑。
+on:
+  schedule:
+    - cron: '0 22 * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-source-filter
+  cancel-in-progress: false
+
+jobs:
+  filter:
+    # 国内网络访问运营商源更全；GitHub 托管 runner 在美国，部分国内源探测不到。
+    # 有条件可换成自托管 runner：runs-on: [self-hosted, linux]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: 检出
+        uses: actions/checkout@v4
+
+      - name: 安装 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 安装 ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          ffprobe -version | head -1
+
+      - name: 运行筛选
+        run: python scripts/verify_and_pick.py
+
+      - name: 提交结果
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add output/
+          if git diff --cached --quiet; then
+            echo "结果无变化，跳过提交"
+          else
+            git commit -m "chore: 每日源筛选 $(date -u +%F)"
+            git push
+          fi
+
+      - name: 上传报告（便于排查）
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: source-report
+          path: output/
+          retention-days: 14
