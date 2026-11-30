@@ -58,6 +58,15 @@ def is_live_channel(name: str) -> bool:
 
 # ---------- 解析 ----------
 
+def clean_name(raw: str) -> str:
+    """清洗频道名：个别上游 EXTINF 属性混乱，tvg-name 里嵌了属性串（含引号会破坏 m3u 输出）。"""
+    n = re.sub(r'tvg-[a-z-]+="[^"]*"', "", raw or "")
+    n = re.sub(r'group-title="[^"]*"', "", n)
+    n = re.sub(r'http-user-agent="[^"]*"', "", n)
+    n = n.replace('"', "").replace("[", "").replace("]", "")
+    return n.strip(" ,	")
+
+
 def norm_channel(name: str) -> str:
     """频道名归一化：去标注/空格/横线，CCTV1 综合→CCTV1。"""
     n = re.sub(r"\[[^\]]*\]", "", name).strip()
@@ -101,7 +110,7 @@ def parse_status_m3u8(text: str, group: str):
             m_rt = re.search(r'response-time="(\d+)ms"', attr)
             pending = {
                 "raw": raw,
-                "name": re.sub(r"\[[^\]]*\]", "", raw).strip() or title.strip(),
+                "name": clean_name(re.sub(r"\[[^\]]*\]", "", raw).strip() or title.strip()),
                 "channel": norm_channel(raw),
                 "height": int(res.group(1)) if res else 0,
                 "verified": verified,
@@ -181,7 +190,7 @@ def parse_plain_m3u8(text: str, group: str):
             res = re.search(r"\[(\d{3,4})\]", raw)
             pending = {
                 "raw": raw,
-                "name": re.sub(r"\[[^\]]*\]", "", raw).strip() or title.strip(),
+                "name": clean_name(re.sub(r"\[[^\]]*\]", "", raw).strip() or title.strip()),
                 "channel": norm_channel(raw),
                 "height": int(res.group(1)) if res else 0,
                 "verified": True,
