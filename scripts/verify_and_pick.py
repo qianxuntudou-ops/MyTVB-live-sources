@@ -30,15 +30,30 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_DIR = os.path.join(BASE_DIR, "output")
 
 SOURCES = [
-    ("https://raw.githubusercontent.com/best-fan/iptv-sources/main/cn_cctv_status.m3u8", "央视"),
-    ("https://raw.githubusercontent.com/best-fan/iptv-sources/main/cn_province_status.m3u8", "卫视"),
-    ("https://raw.githubusercontent.com/best-fan/iptv-sources/main/cn_pay_status.m3u8", "付费"),
+    # ---- 带分辨率/状态标注的上游（status m3u8，tvg-name 含 [1080][S]）----
+    ("https://raw.githubusercontent.com/best-fan/iptv-sources/main/cn_cctv_status.m3u8", "央视", "bestfan"),
+    ("https://raw.githubusercontent.com/best-fan/iptv-sources/main/cn_province_status.m3u8", "卫视", "bestfan"),
+    ("https://raw.githubusercontent.com/best-fan/iptv-sources/main/cn_pay_status.m3u8", "付费", "bestfan"),
+    # ---- 无标注的手工维护源（分辨率未知，作为候补：有标注源全失败才探测）----
+    ("https://raw.githubusercontent.com/suxuang/myIPTV/main/ipv4.m3u", "auto", "plain"),
+    ("https://raw.githubusercontent.com/akiralereal/iptv/main/IPTV.m3u", "auto", "plain"),
 ]
 
 MIN_HEIGHT = 720          # 低于此分辨率的源不探测（用户规则）
 PROBE_TIMEOUT = 15        # ffprobe 单条超时秒数
-MAX_PROBE_PER_CHANNEL = 6 # 单频道最多探测几条（防止某频道源全坏时耗时爆炸）
+MAX_PROBE_PER_CHANNEL = 8 # 单频道最多探测几条（多上游后候选变多，仍靠命中即停省时）
 HTTP_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"
+
+# 频道过滤：只要直播台，排除点播/轮播类（多上游里混入大量「X电影/X剧场/X经典」轮播频道）
+EXCLUDE_KEYWORDS = (
+    "电影", "劇場", "剧场", "影院", "點播", "点播", "輪播", "轮播", "电视剧", "電視劇",
+    "动画片", "動畫片", "动漫", "動漫", "曲艺", "曲藝", "音樂", "音乐", "春晚",
+    "专场", "專場", "合集", "金曲", "经典", "經典", "片库", "片庫",
+)
+
+
+def is_live_channel(name: str) -> bool:
+    return not any(k in name for k in EXCLUDE_KEYWORDS)
 
 
 # ---------- 解析 ----------
@@ -110,8 +125,21 @@ def ffprobe_ok() -> bool:
         return False
 
 
+def http_alive(url: str) -> bool:
+    """快速 HTTP 预筛：2.5s 内能拿到 m3u8 文本才算活链，避免每死链都等 ffprobe 15s 超时。"""
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": HTTP_UA})
+        with urllib.request.urlopen(req, timeout=2.5) as r:
+            head = r.read(64)
+        return head.lstrip()[:7].lower() == b"#extm3u"
+    except Exception:
+        return False
+
+
 def probe(url: str):
-    """ffprobe 真拉流，返回真实分辨率；失败返回 None。"""
+    """ffprobe 真拉流，返回真实分辨率；失败返回 None。先 HTTP 预筛砍死链。"""
+    if not http_alive(url):
+        return None
     cmd = [
         "ffprobe", "-v", "error",
         "-rw_timeout", str(PROBE_TIMEOUT * 1_000_000),
@@ -135,10 +163,47 @@ def probe(url: str):
         return None
 
 
+def parse_plain_m3u8(text: str, group: str):
+    """解析无状态标注的普通 m3u（suxuang 等手工维护源）。
+
+    无 [S] 状态、无分辨率标注 → verified 视为 True（没有的更差信息，靠探测判真伪），
+    height=0 表示未知（择优时排在已标注源之后，避免盲探大堆低清源）。
+    """
+    items = []
+    pending = None
+    for line in text.splitlines():
+        s = line.strip()
+        if s.startswith("#EXTINF"):
+            attr, _, title = s.partition(",")
+            m_name = re.search(r'tvg-name="([^"]+)"', attr)
+            m_grp = re.search(r'group-title="([^"]*)"', attr)
+            raw = (m_name.group(1) if m_name else "") or title.strip()
+            res = re.search(r"\[(\d{3,4})\]", raw)
+            pending = {
+                "raw": raw,
+                "name": re.sub(r"\[[^\]]*\]", "", raw).strip() or title.strip(),
+                "channel": norm_channel(raw),
+                "height": int(res.group(1)) if res else 0,
+                "verified": True,
+                "rt_ms": 9999,
+                # 上游分组名只留作点播过滤判断，不参与输出分组（输出统一重新归类）
+                "src_group": (m_grp.group(1) if m_grp else "") or "",
+                "group": "auto",
+            }
+        elif s and not s.startswith("#") and pending is not None:
+            pending["url"] = s
+            items.append(pending)
+            pending = None
+    return items
+
+
 def pick_best_for_channel(channel: str, candidates: list, stats: dict):
-    """按标注分辨率降序探测，命中即停。返回最优条目(含真实分辨率)或 None。"""
-    # 标注分辨率降序、响应时间升序
-    candidates.sort(key=lambda x: (-x["height"], x["rt_ms"]))
+    """按标注分辨率降序探测，命中即停。返回最优条目(含真实分辨率)或 None。
+
+    排序：已标注分辨率的源优先（高→低、响应快优先）；未知分辨率的标注源垫底
+    （只在已标注源全部失败时才盲探，控制探测成本）。
+    """
+    candidates.sort(key=lambda x: (0 if x["height"] else 1, -(x["height"] or 0), x["rt_ms"]))
     tried = 0
     for c in candidates:
         if tried >= MAX_PROBE_PER_CHANNEL:
@@ -160,7 +225,7 @@ def pick_best_for_channel(channel: str, candidates: list, stats: dict):
 
 # ---------- 输出 ----------
 
-def write_outputs(picked: list, skipped_lowres: int, stats: dict, source_date: str):
+def write_outputs(picked: list, lowres_names: list, stats: dict, source_date: str):
     os.makedirs(OUT_DIR, exist_ok=True)
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     lines = [
@@ -183,7 +248,8 @@ def write_outputs(picked: list, skipped_lowres: int, stats: dict, source_date: s
         "generated_at": now,
         "source_snapshot": source_date,
         "channels_kept": len(picked),
-        "skipped_lowres_declared": skipped_lowres,
+        "skipped_lowres_declared": len(lowres_names),
+        "skipped_lowres_channels": lowres_names,
         "probe_total": stats["probes"],
         "probe_failed": stats["probe_fail"],
         "probe_lowres_real": stats["probe_lowres"],
@@ -210,25 +276,64 @@ def main():
 
     all_items = []
     source_date = "?"
-    for url, group in SOURCES:
+    for url, group, fmt in SOURCES:
         try:
             text = fetch(url)
         except Exception as e:
             print("WARN: 拉取失败 %s: %s" % (url, e), file=sys.stderr)
             continue
-        for line in text.splitlines():
-            if line.startswith("#DATE:"):
-                source_date = line.split(":", 1)[1].strip()
-                break
-        parsed = parse_status_m3u8(text, group)
-        print("解析 %s: %d 条" % (group, len(parsed)))
+        if fmt == "bestfan":
+            for line in text.splitlines():
+                if line.startswith("#DATE:"):
+                    source_date = line.split(":", 1)[1].strip()
+                    break
+        parsed = (parse_status_m3u8(text, group) if fmt == "bestfan"
+                  else parse_plain_m3u8(text, group))
+        print("解析 %s(%s): %d 条" % (url.rsplit("/", 1)[-1], fmt, len(parsed)))
         all_items.extend(parsed)
 
-    # 只留 [S] 且标注 >= 720（低于 720 不探测）
-    usable = [i for i in all_items if i["verified"] and i["height"] >= MIN_HEIGHT]
-    skipped = len([i for i in all_items if i["verified"] and i["height"] < MIN_HEIGHT])
-    print("候选: %d 条（丢弃标注<720: %d 条，未验证: %d 条）"
-          % (len(usable), skipped, len([i for i in all_items if not i["verified"]])))
+    # 按 URL 去重（多上游交叉收录很常见）
+    seen_urls = set()
+    uniq = []
+    for it in all_items:
+        if it["url"] in seen_urls:
+            continue
+        seen_urls.add(it["url"])
+        uniq.append(it)
+    print("URL 去重: %d → %d" % (len(all_items), len(uniq)))
+
+    # 无标注上游分组名很杂（APTV专享/港澳代理…），按频道名重新归类
+    LOCAL_HINTS = ("综合", "新闻", "都市", "公共", "科教", "文体", "生活", "经济",
+                   "政法", "纪实", "纪录", "农业", "少儿", "影视", "交通", "党建")
+    for it in uniq:
+        if it["group"] in ("auto", ""):
+            ch, nm = it["channel"], it["name"]
+            if ch.startswith("CCTV") or ch.startswith("CGTN") or "央视" in nm:
+                it["group"] = "央视"
+            elif "卫视" in nm:
+                it["group"] = "卫视"
+            elif "凤凰" in nm:
+                it["group"] = "付费"
+            elif any(h in nm for h in LOCAL_HINTS):
+                it["group"] = "地方台"
+            else:
+                # 外国台/剧集轮播等非目标频道：保留在「其他」，不混入三类主分组
+                it["group"] = "其他"
+
+    # 点播/轮播过滤同时看频道名与上游分组名（如「点播电影」组、「电视剧频道」里的剧集轮播）
+    def live_ok(it) -> bool:
+        return is_live_channel(it["name"]) and is_live_channel(it.get("src_group") or "")
+
+    # 只留 [S]（有标注时）且标注 >= 720；未标注(height=0)的留作候补；
+    # 排除点播/轮播类频道（多上游混入大量「X电影/X剧场」非直播台）
+    usable = [i for i in uniq
+              if i["verified"] and (i["height"] == 0 or i["height"] >= MIN_HEIGHT)
+              and live_ok(i)]
+    lowres_names = sorted({i["name"] for i in uniq if i["verified"] and 0 < i["height"] < MIN_HEIGHT})
+    excluded_ondemand = len([i for i in uniq if not live_ok(i)])
+    print("候选: %d 条（丢弃标注<720: %d 条: %s；排除点播/轮播: %d 条；未验证: %d 条）"
+          % (len(usable), len(lowres_names), ",".join(lowres_names[:10]) or "无",
+             excluded_ondemand, len([i for i in uniq if not i["verified"]])))
 
     # 按频道归组
     by_channel = {}
@@ -252,7 +357,7 @@ def main():
         results = list(ex.map(work, sorted(by_channel.items())))
     picked = [r for r in results if r]
 
-    report = write_outputs(picked, skipped, stats, source_date)
+    report = write_outputs(picked, lowres_names, stats, source_date)
     print("\n完成 %.0fs: 频道 %d/%d 有可用源, 探测 %d 次(失败 %d, 低清 %d)"
           % (time.time() - t0, len(picked), len(by_channel),
              stats["probes"], stats["probe_fail"], stats["probe_lowres"]))
