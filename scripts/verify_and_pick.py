@@ -42,6 +42,7 @@ SOURCES = [
 MIN_HEIGHT = 720          # 低于此分辨率的源不探测（用户规则）
 PROBE_TIMEOUT = 15        # ffprobe 单条超时秒数
 MAX_PROBE_PER_CHANNEL = 8 # 单频道最多探测几条（多上游后候选变多，仍靠命中即停省时）
+MAX_FALLBACK_PROBE = 3    # HEVC 主源时额外探测 H264 回退的预算
 HTTP_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"
 
 # 频道过滤：只要直播台，排除点播/轮播类（多上游里混入大量「X电影/X剧场/X经典」轮播频道）
@@ -207,11 +208,6 @@ def parse_plain_m3u8(text: str, group: str):
 
 
 def pick_best_for_channel(channel: str, candidates: list, stats: dict):
-    """按标注分辨率降序探测，命中即停。返回最优条目(含真实分辨率)或 None。
-
-    排序：已标注分辨率的源优先（高→低、响应快优先）；未知分辨率的标注源垫底
-    （只在已标注源全部失败时才盲探，控制探测成本）。
-    """
     candidates.sort(key=lambda x: (0 if x["height"] else 1, -(x["height"] or 0), x["rt_ms"]))
     tried = 0
     for c in candidates:
@@ -232,6 +228,30 @@ def pick_best_for_channel(channel: str, candidates: list, stats: dict):
     return None
 
 
+def pick_h264_fallback(candidates: list, main: dict, stats: dict):
+    """主源是 HEVC 时，额外探测同频道的一条 H.264 源作回退（无 HEVC 硬解的设备用）。
+
+    预算：最多多探 MAX_FALLBACK_PROBE 条，避免单频道耗时翻倍。
+    分辨率要求与主源一致（>= MIN_HEIGHT），优先高分辨率。
+    """
+    tried = 0
+    for c in sorted(candidates, key=lambda x: (0 if x["height"] else 1, -(x["height"] or 0), x["rt_ms"])):
+        if c["url"] == main["url"]:
+            continue
+        if tried >= MAX_FALLBACK_PROBE:
+            break
+        tried += 1
+        stats["probes"] += 1
+        real = probe(c["url"])
+        if real is None or real["h"] < MIN_HEIGHT:
+            continue
+        if real["codec"] in ("h264", "avc", "h264_v4l2m2m"):
+            out = dict(c)
+            out.update(real_h=real["h"], real_w=real["w"], codec="h264", is_fallback=True)
+            return out
+    return None
+
+
 # ---------- 输出 ----------
 
 def write_outputs(picked: list, lowres_names: list, stats: dict, source_date: str):
@@ -245,8 +265,9 @@ def write_outputs(picked: list, lowres_names: list, stats: dict, source_date: st
     order = {"央视": 0, "卫视": 1, "付费": 2}
     for it in sorted(picked, key=lambda x: (order.get(x["group"], 9), x["channel"])):
         lines.append(
-            '#EXTINF:-1 tvg-name="{name}[{h}][{codec}]" group-title="{group}",{name}'.format(
-                name=it["name"], h=it["real_h"], codec=it["codec"].upper(), group=it["group"]
+            '#EXTINF:-1 tvg-name="{name}[{h}][{codec}]{fb}" group-title="{group}",{name}'.format(
+                name=it["name"], h=it["real_h"], codec=it["codec"].upper(), group=it["group"],
+                fb="[FB]" if it.get("is_fallback") else ""
             )
         )
         lines.append(it["url"])
@@ -266,7 +287,7 @@ def write_outputs(picked: list, lowres_names: list, stats: dict, source_date: st
         "channels": [
             {"channel": it["channel"], "name": it["name"], "group": it["group"],
              "real": "%dx%d" % (it["real_w"], it["real_h"]), "codec": it["codec"],
-             "declared": it["height"], "url": it["url"]}
+             "declared": it["height"], "fallback": bool(it.get("is_fallback")), "url": it["url"]}
             for it in picked
         ],
     }
@@ -357,14 +378,20 @@ def main():
     def work(item):
         ch, cands = item
         best = pick_best_for_channel(ch, cands, stats)
-        if best:
-            return best
-        print("  无可用源: %s" % ch)
-        return None
+        if not best:
+            print("  无可用源: %s" % ch)
+            return []
+        # HEVC 主源配一条 H.264 回退（无 HEVC 硬解的设备用；app 侧按 codec 标注选源）
+        out = [best]
+        if best["codec"] in ("hevc", "h265"):
+            fb = pick_h264_fallback(cands, best, stats)
+            if fb:
+                out.append(fb)
+        return out
 
     with ThreadPoolExecutor(max_workers=8) as ex:
         results = list(ex.map(work, sorted(by_channel.items())))
-    picked = [r for r in results if r]
+    picked = [r for group in results for r in group]
 
     report = write_outputs(picked, lowres_names, stats, source_date)
     print("\n完成 %.0fs: 频道 %d/%d 有可用源, 探测 %d 次(失败 %d, 低清 %d)"
