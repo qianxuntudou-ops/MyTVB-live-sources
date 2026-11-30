@@ -222,7 +222,14 @@ def parse_plain_m3u8(text: str, group: str):
 
 
 def pick_best_for_channel(channel: str, candidates: list, stats: dict):
-    candidates.sort(key=lambda x: (0 if x["height"] else 1, -(x["height"] or 0), x["rt_ms"]))
+    # 排序：已标注分辨率优先(高→低) → 同分辨率下不依赖特殊 UA 的优先
+    #（如凤凰官方直链 FLV 优先于 phenix.php 签名入口：后者对客户端网络/UA 更敏感）
+    candidates.sort(key=lambda x: (
+        0 if x["height"] else 1,
+        -(x["height"] or 0),
+        0 if not x.get("ua") else 1,
+        x["rt_ms"],
+    ))
     tried = 0
     for c in candidates:
         if tried >= MAX_PROBE_PER_CHANNEL:
