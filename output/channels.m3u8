@@ -1,5 +1,5 @@
 #EXTM3U
-# 每频道一条最高画质可播源 | 生成: 2026-11-30 09:29 UTC | 上游快照: 2026-11-30 05:26:15
+# 每频道一条最高画质可播源 | 生成: 2026-11-30 09:35 UTC | 上游快照: 2026-11-30 05:26:15
 # 筛选: 标注<720 不探测; ffprobe 实测真实分辨率; 同频道择优
 #EXTINF:-1 tvg-name="CCTV1[1080][H264]" group-title="央视",CCTV1
 http://222.240.44.42:12810/newlive/live/hls/1/live.m3u8
@@ -10,13 +10,11 @@ http://58.54.146.106:85/tsfile/live/0011_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 tvg-name="CCTV12[1080][H264]" group-title="央视",CCTV12
 http://101.66.198.121:9901/tsfile/live/0012_1.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1 tvg-name="CCTV13[1080][H264]" group-title="央视",CCTV13
-http://58.54.146.106:85/tsfile/live/0013_1.m3u8?key=txiptv&playlive=1&authid=0
+https://event.pull.hebtv.com/jishi/cp1.m3u8
 #EXTINF:-1 tvg-name="CCTV14[1080][H264]" group-title="央视",CCTV14
 http://101.66.198.121:9901/tsfile/live/0014_1.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1 tvg-name="CCTV15[1080][H264]" group-title="央视",CCTV15
 http://58.54.146.106:85/tsfile/live/0015_1.m3u8?key=txiptv&playlive=1&authid=0
-#EXTINF:-1 tvg-name="CCTV16[1080][H264]" group-title="央视",CCTV16
-http://183.129.255.66:8480/hls/17/index.m3u8
 #EXTINF:-1 tvg-name="CCTV17[1080][H264]" group-title="央视",CCTV17
 http://218.13.139.26:9901/tsfile/live/0017_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 tvg-name="CCTV2[1080][H264]" group-title="央视",CCTV2
@@ -101,3 +99,5 @@ http://38.75.136.137:98/gslb/dsdqpub/qhws.m3u8?auth=testpub
 http://101.66.195.58:9901/tsfile/live/0143_1.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1 tvg-name="凤凰资讯[1080][H264]" group-title="付费",凤凰资讯
 http://221.7.175.154:8445/tsfile/live/1021_1.m3u8?key=txiptv&playlive=1&authid=0
+#EXTINF:-1 tvg-name="凤凰香港[720][H264]" group-title="付费",凤凰香港
+https://epg.pw/stream/5f16dc7fc8aaaed3205516c63e4a8c24bca9dbba1181684244729cf574505b0e.m3u8

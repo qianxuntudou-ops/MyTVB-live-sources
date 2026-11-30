@@ -1,13 +1,14 @@
 {
-  "generated_at": "2026-11-30 09:29 UTC",
+  "generated_at": "2026-11-30 09:35 UTC",
   "source_snapshot": "2026-11-30 05:26:15",
   "channels_kept": 50,
   "skipped_lowres_declared": 139,
-  "probe_total": 52,
-  "probe_failed": 2,
+  "probe_total": 51,
+  "probe_failed": 1,
   "probe_lowres_real": 0,
   "res_distribution": {
-    "1080p": 50
+    "1080p": 49,
+    "720p": 1
   },
   "channels": [
     {
@@ -53,7 +54,7 @@
       "real": "1920x1080",
       "codec": "h264",
       "declared": 1080,
-      "url": "http://58.54.146.106:85/tsfile/live/0013_1.m3u8?key=txiptv&playlive=1&authid=0"
+      "url": "https://event.pull.hebtv.com/jishi/cp1.m3u8"
     },
     {
       "channel": "CCTV14",
@@ -72,15 +73,6 @@
       "codec": "h264",
       "declared": 1080,
       "url": "http://58.54.146.106:85/tsfile/live/0015_1.m3u8?key=txiptv&playlive=1&authid=0"
-    },
-    {
-      "channel": "CCTV16",
-      "name": "CCTV16",
-      "group": "央视",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 1080,
-      "url": "http://183.129.255.66:8480/hls/17/index.m3u8"
     },
     {
       "channel": "CCTV17",
@@ -216,6 +208,15 @@
       "codec": "h264",
       "declared": 1080,
       "url": "http://221.7.175.154:8445/tsfile/live/1021_1.m3u8?key=txiptv&playlive=1&authid=0"
+    },
+    {
+      "channel": "凤凰香港",
+      "name": "凤凰香港",
+      "group": "付费",
+      "real": "1280x720",
+      "codec": "h264",
+      "declared": 720,
+      "url": "https://epg.pw/stream/5f16dc7fc8aaaed3205516c63e4a8c24bca9dbba1181684244729cf574505b0e.m3u8"
     },
     {
       "channel": "北京卫视",
