@@ -59,6 +59,20 @@ def is_flv(url: str) -> bool:
     return ".flv" in u or "phenix.php" in u
 
 
+# 人工拉黑：ffprobe 能过、内容却不对的源（上游把别台/测试卡标成了目标频道）。
+# 抽帧核查发现后加在这里，URL 子串命中即不进候选；每条都写明日期与实证内容。
+BLACKLIST_URL_PARTS = (
+    # 2026-12-01 用户反馈 CCTV13 黑屏测试卡：hebtv 河北纪实流被上游标成 CCTV13，画面是 TVU networks 测试信号
+    "event.pull.hebtv.com/jishi/cp1.m3u8",
+    # 2026-12-01 抽帧核查：该网关 0123 频道实际是「SCAG 体育频道」，不是四川卫视
+    "218.13.139.26:9901/tsfile/live/0123_1",
+)
+
+
+def is_blacklisted(url: str) -> bool:
+    return any(p in url for p in BLACKLIST_URL_PARTS)
+
+
 def is_live_channel(name: str) -> bool:
     return not any(k in name for k in EXCLUDE_KEYWORDS)
 
@@ -355,6 +369,12 @@ def main():
         seen_urls.add(it["url"])
         uniq.append(it)
     print("URL 去重: %d → %d" % (len(all_items), len(uniq)))
+
+    # 人工拉黑（内容不对但能连通的源）在去重后剔除，避免它们占掉探测与择优名额
+    before_bl = len(uniq)
+    uniq = [it for it in uniq if not is_blacklisted(it["url"])]
+    if before_bl != len(uniq):
+        print("人工拉黑: 剔除 %d 条" % (before_bl - len(uniq)))
 
     # 无标注上游分组名很杂（APTV专享/港澳代理…），按频道名重新归类。
     # 只收央视/卫视/凤凰：地方台（综合/新闻/影视…）与外台/轮播一律 DROP，不进候选。
