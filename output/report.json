@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-01 00:52 UTC",
+  "generated_at": "2026-12-01 01:19 UTC",
   "source_snapshot": "2026-11-30 05:26:15",
-  "channels_kept": 160,
+  "channels_kept": 58,
   "skipped_lowres_declared": 48,
   "skipped_lowres_channels": [
     "CCTV1",
@@ -53,38 +53,15 @@
     "青海卫视",
     "黑龙江卫视"
   ],
-  "probe_total": 804,
-  "probe_failed": 601,
-  "probe_lowres_real": 43,
+  "probe_total": 115,
+  "probe_failed": 56,
+  "probe_lowres_real": 1,
   "res_distribution": {
-    "1080p": 124,
-    "720p": 30,
-    "960p": 1,
-    "768p": 1,
-    "2160p": 3,
-    "1072p": 1
+    "1080p": 51,
+    "720p": 5,
+    "2160p": 2
   },
   "channels": [
-    {
-      "channel": "ARIRANG",
-      "name": "Arirang",
-      "group": "其他",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "https://amdlive-ch01-ctnd-com.akamaized.net/arirang_1ch/smil:arirang_1ch.smil/chunklist_b3256000_sleng.m3u8"
-    },
-    {
-      "channel": "BLOOMBERGASIA",
-      "name": "Bloomberg Asia",
-      "group": "其他",
-      "real": "1280x720",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "https://epg.pw/stream/d2edf469b9079064a283f4b0811cbf6f2597ebbb3d08dcf77036a4b5a791b7cf.m3u8"
-    },
     {
       "channel": "CCTV1",
       "name": "CCTV1",
@@ -93,7 +70,7 @@
       "codec": "h264",
       "declared": 1080,
       "fallback": false,
-      "url": "http://221.7.175.154:8445/tsfile/live/1000_1.m3u8?key=txiptv&playlive=1&authid=0"
+      "url": "http://222.240.44.42:12810/newlive/live/hls/1/live.m3u8"
     },
     {
       "channel": "CCTV10",
@@ -296,206 +273,6 @@
       "url": "https://english-livetx.cgtn.com/hls/yypdjlctzb_hd.m3u8"
     },
     {
-      "channel": "CHINATRAVEL",
-      "name": "China Travel",
-      "group": "其他",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "https://fastlive.cctvplus.com/out/v1/ca6f9297b7314a63959435028af287fc/index.m3u8"
-    },
-    {
-      "channel": "CNA",
-      "name": "CNA",
-      "group": "其他",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index_5.m3u8"
-    },
-    {
-      "channel": "FRANCE24ENGLISH",
-      "name": "France 24 English",
-      "group": "其他",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "https://live.france24.com/hls/live/2037218-b/F24_EN_HI_HLS/master_5000.m3u8"
-    },
-    {
-      "channel": "FRANCE24FRANÇAIS",
-      "name": "France 24 Français",
-      "group": "其他",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "https://live.france24.com/hls/live/2037179-b/F24_FR_HI_HLS/master_5000.m3u8"
-    },
-    {
-      "channel": "NEWSMAX",
-      "name": "Newsmax",
-      "group": "其他",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "http://nmxlive.akamaized.net/hls/live/529965/Live_1/index.m3u8"
-    },
-    {
-      "channel": "RTARABIC",
-      "name": "RT Arabic",
-      "group": "其他",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "https://rt-arb.rttv.com/dvr/rtarab/playlist_4500Kb.m3u8"
-    },
-    {
-      "channel": "RTDE",
-      "name": "RT DE",
-      "group": "其他",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "https://rt-ger.rttv.com/dvr/rtdeutsch/playlist_4500Kb.m3u8"
-    },
-    {
-      "channel": "RTDOCUMENTARY",
-      "name": "RT Documentary",
-      "group": "其他",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "https://rt-rtd.rttv.com/dvr/rtdoc/playlist_4500Kb.m3u8"
-    },
-    {
-      "channel": "RTDOCРУССКИЙ",
-      "name": "RT Doc-Русский",
-      "group": "其他",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "https://rt-doc.rttv.com/dvr/rtdru/rtdru1080.m3u8"
-    },
-    {
-      "channel": "RTESPAÑOL",
-      "name": "RT Español",
-      "group": "其他",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "https://rt-esp.rttv.com/dvr/rtesp/playlist_4500Kb.m3u8"
-    },
-    {
-      "channel": "RTFRANÇAIS",
-      "name": "RT Français",
-      "group": "其他",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "https://rt-fra.rttv.com/dvr/rtfrance/playlist_4500Kb.m3u8"
-    },
-    {
-      "channel": "RTNEWS",
-      "name": "RT News",
-      "group": "其他",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "https://rt-glb.rttv.com/dvr/rtnews/playlist_4500Kb.m3u8"
-    },
-    {
-      "channel": "TRACESPORTS",
-      "name": "Trace Sports",
-      "group": "其他",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "https://lightning-tracesport-samsungau.amagi.tv/playlist1080p.m3u8"
-    },
-    {
-      "channel": "TVBS新闻台",
-      "name": "TVBS新闻台",
-      "group": "地方台",
-      "real": "1280x720",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "http://61.221.215.25:8800/hls/9/index.m3u8"
-    },
-    {
-      "channel": "TVGID=\"河北卫视\"TVGNAME=\"河北卫视\"TVGLOGO=\"HTTPS://GITEE.COM/SUXUANG/LOGO/RAW/MASTER/MYLOGO/河北卫视.PNG\"GROUPTITLE=\"卫视频道\",河北卫视",
-      "name": "河北卫视",
-      "group": "卫视",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "http://120.76.248.139/live/bfgd/4200000108.m3u8"
-    },
-    {
-      "channel": "WILDEARTH",
-      "name": "Wild Earth",
-      "group": "其他",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "https://wildearth-plex.amagi.tv/masterR1080p.m3u8"
-    },
-    {
-      "channel": "WIONNEWS",
-      "name": "WionNews",
-      "group": "其他",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "https://d7x8z4yuq42qn.cloudfront.net/index_7.m3u8"
-    },
-    {
-      "channel": "七台河新闻综合",
-      "name": "七台河新闻综合",
-      "group": "地方台",
-      "real": "1280x720",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "http://live.qthnews.org.cn:1935/live/live1/800k/tzwj_video.m3u8"
-    },
-    {
-      "channel": "七龙珠",
-      "name": "七龙珠",
-      "group": "其他",
-      "real": "960x720",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "https://live.metshop.top/huya/11601966"
-    },
-    {
-      "channel": "三立戏剧",
-      "name": "三立戏剧",
-      "group": "其他",
-      "real": "1280x720",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "http://61.221.215.25:8800/hls/41/index.m3u8"
-    },
-    {
       "channel": "东南卫视",
       "name": "东南卫视",
       "group": "卫视",
@@ -516,36 +293,6 @@
       "url": "http://112.123.243.37:50085/tsfile/live/0124_1.m3u8?key=txiptv&playlive=0&authid=0"
     },
     {
-      "channel": "东莞新闻综合",
-      "name": "东莞新闻综合",
-      "group": "地方台",
-      "real": "1280x720",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "https://stream.sun0769.com/dgrtv1/mp4tv1_800/index.m3u8"
-    },
-    {
-      "channel": "之江纪录",
-      "name": "之江纪录",
-      "group": "地方台",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "https://ali-m-l.cztv.com/channels/lantian/channel012/1080p.m3u8"
-    },
-    {
-      "channel": "乐至综合",
-      "name": "乐至综合",
-      "group": "地方台",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "http://175.155.106.72:89/live1/live1.m3u8?zsicd"
-    },
-    {
       "channel": "云南卫视",
       "name": "云南卫视",
       "group": "卫视",
@@ -564,16 +311,6 @@
       "declared": 0,
       "fallback": false,
       "url": "http://61.216.67.119:1935/bltvhd/bltv1/chunklist_w1266569526.m3u"
-    },
-    {
-      "channel": "使徒行者",
-      "name": "使徒行者",
-      "group": "其他",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "https://live.metshop.top/huya/23734256"
     },
     {
       "channel": "兵团卫视",
@@ -598,7 +335,7 @@
     {
       "channel": "凤凰中文",
       "name": "凤凰中文",
-      "group": "付费",
+      "group": "凤凰",
       "real": "1280x720",
       "codec": "h264",
       "declared": 0,
@@ -608,7 +345,7 @@
     {
       "channel": "凤凰资讯",
       "name": "凤凰资讯",
-      "group": "付费",
+      "group": "凤凰",
       "real": "1920x1080",
       "codec": "h264",
       "declared": 1080,
@@ -618,22 +355,12 @@
     {
       "channel": "凤凰香港",
       "name": "凤凰香港",
-      "group": "付费",
+      "group": "凤凰",
       "real": "1280x720",
-      "codec": "h264",
-      "declared": 720,
-      "fallback": false,
-      "url": "https://epg.pw/stream/5f16dc7fc8aaaed3205516c63e4a8c24bca9dbba1181684244729cf574505b0e.m3u8"
-    },
-    {
-      "channel": "创世纪",
-      "name": "创世纪",
-      "group": "其他",
-      "real": "1920x1080",
       "codec": "h264",
       "declared": 0,
       "fallback": false,
-      "url": "https://live.metshop.top/huya/29465852"
+      "url": "http://43.152.224.209/qctv.fengshows.cn/live/0701phk72.flv"
     },
     {
       "channel": "北京卫视",
@@ -646,54 +373,14 @@
       "url": "http://112.123.243.37:50085/tsfile/live/0127_1.m3u8?key=txiptv&playlive=0&authid=0"
     },
     {
-      "channel": "南国都市",
-      "name": "南国都市",
-      "group": "地方台",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "http://tencentplay.gztv.com/live/nanguodushi.m3u8?txSecret=140110ae3d6c936a77f94c4f4d85b0d3&txTime=18d57929bd4"
-    },
-    {
-      "channel": "南国都市4K",
-      "name": "南国都市4K",
-      "group": "地方台",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "https://tencentplay.gztv.com/live/nanguodushi.m3u8?txSecret=550af55c0ea34ce492748481415b6dfa&txTime=1903e7b17de"
-    },
-    {
-      "channel": "台视新闻",
-      "name": "台视新闻",
-      "group": "地方台",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "http://38.64.72.148/hls/modn/list/4013/chunklist1.m3u8"
-    },
-    {
       "channel": "吉林卫视",
       "name": "吉林卫视",
       "group": "卫视",
-      "real": "1280x720",
+      "real": "1920x1080",
       "codec": "h264",
       "declared": 1080,
       "fallback": false,
       "url": "http://107.150.60.122/live/jlwshd.m3u8"
-    },
-    {
-      "channel": "喜羊羊与灰太狼",
-      "name": "喜羊羊与灰太狼",
-      "group": "其他",
-      "real": "1280x720",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "https://live.metshop.top/huya/23865080"
     },
     {
       "channel": "四川卫视",
@@ -706,56 +393,6 @@
       "url": "http://218.13.139.26:9901/tsfile/live/0123_1.m3u8?key=txiptv&playlive=1&authid=0"
     },
     {
-      "channel": "四川科教",
-      "name": "四川科教",
-      "group": "地方台",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "http://182.150.115.21:8030/pcgacg/pcgacg_0.m3u8"
-    },
-    {
-      "channel": "四海钓鱼",
-      "name": "四海钓鱼",
-      "group": "其他",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "http://120.76.248.139/live/bfgd/4200000229.m3u8"
-    },
-    {
-      "channel": "大唐双龙传",
-      "name": "大唐双龙传",
-      "group": "其他",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "https://live.metshop.top/huya/29465850"
-    },
-    {
-      "channel": "大时代",
-      "name": "大时代",
-      "group": "其他",
-      "real": "1920x960",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "https://live.metshop.top/huya/23865161"
-    },
-    {
-      "channel": "大立电视台",
-      "name": "大立电视台",
-      "group": "其他",
-      "real": "1280x720",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "http://www.dalitv.com.tw:4568/live/dali/index.m3u8"
-    },
-    {
       "channel": "天津卫视",
       "name": "天津卫视",
       "group": "卫视",
@@ -764,16 +401,6 @@
       "declared": 1080,
       "fallback": false,
       "url": "http://112.123.243.37:50085/tsfile/live/0128_1.m3u8?key=txiptv&playlive=0&authid=0"
-    },
-    {
-      "channel": "妙手仁心",
-      "name": "妙手仁心",
-      "group": "其他",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "https://live.metshop.top/huya/29465853"
     },
     {
       "channel": "宁夏卫视",
@@ -796,26 +423,6 @@
       "url": "http://112.123.243.37:50085/tsfile/live/0130_1.m3u8?key=txiptv&playlive=0&authid=0"
     },
     {
-      "channel": "寻秦记",
-      "name": "寻秦记",
-      "group": "其他",
-      "real": "1024x768",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "https://live.metshop.top/huya/30080146"
-    },
-    {
-      "channel": "封神榜",
-      "name": "封神榜",
-      "group": "其他",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "https://live.metshop.top/huya/29465849"
-    },
-    {
       "channel": "山东卫视",
       "name": "山东卫视",
       "group": "卫视",
@@ -834,36 +441,6 @@
       "declared": 1080,
       "fallback": false,
       "url": "http://112.123.243.37:50085/tsfile/live/0135_1.m3u8?key=txiptv&playlive=0&authid=0"
-    },
-    {
-      "channel": "广州南国都市",
-      "name": "广州南国都市",
-      "group": "地方台",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "http://r.jdshipin.com/nWaZO"
-    },
-    {
-      "channel": "广州新闻",
-      "name": "广州新闻",
-      "group": "地方台",
-      "real": "1280x720",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "http://tencentplay.gztv.com/live/xinwen.m3u8?txSecret=d2c2db0b598c02ec1b5623728434d367&txTime=18d57929bd3"
-    },
-    {
-      "channel": "广州综合",
-      "name": "广州综合",
-      "group": "地方台",
-      "real": "1280x720",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "http://r.jdshipin.com/iR6Gq"
     },
     {
       "channel": "广西卫视",
@@ -886,36 +463,6 @@
       "url": "https://srs.iyb983.cn:443/video/CYS/index.m3u8"
     },
     {
-      "channel": "德化电视台",
-      "name": "德化电视台",
-      "group": "其他",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "https://play.cmptp.fjgdwl.com/live/63a563ec75764af588f3215b0afa2588.m3u8"
-    },
-    {
-      "channel": "扫黄先锋",
-      "name": "扫黄先锋",
-      "group": "其他",
-      "real": "1280x720",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "https://live.metshop.top/huya/29465855"
-    },
-    {
-      "channel": "斗鱼港剧",
-      "name": "斗鱼港剧",
-      "group": "其他",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "http://www.goodiptv.club/douyu/5061550"
-    },
-    {
       "channel": "新疆卫视",
       "name": "新疆卫视",
       "group": "卫视",
@@ -924,66 +471,6 @@
       "declared": 1080,
       "fallback": false,
       "url": "http://115.57.90.137:85/tsfile/live/0110_1.m3u8?key=txiptv&playlive=1&authid=0"
-    },
-    {
-      "channel": "新视觉",
-      "name": "新视觉",
-      "group": "其他",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "http://120.76.248.139/live/bfgd/4200000249.m3u8"
-    },
-    {
-      "channel": "无心法师",
-      "name": "无心法师",
-      "group": "其他",
-      "real": "1280x720",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "https://live.metshop.top/huya/30080233"
-    },
-    {
-      "channel": "昌黎综合",
-      "name": "昌黎综合",
-      "group": "地方台",
-      "real": "1280x720",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "https://jwcdnqx.hebyun.com.cn/live/clzhpd/1500k/tzwj_video.m3u8"
-    },
-    {
-      "channel": "朝阳新闻综合",
-      "name": "朝阳新闻综合",
-      "group": "地方台",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "http://120.76.248.139/live/bfgd/4200000282.m3u8"
-    },
-    {
-      "channel": "格尔木新闻综合",
-      "name": "格尔木新闻综合",
-      "group": "地方台",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "https://miku-live-hls-gemwkl-tv.geermurmt.cn/gemwkl-tv/xwzh.m3u8?sign=bd290c67d513b07aa49842b8aedd02c2&t=1876791311"
-    },
-    {
-      "channel": "楚汉骄雄",
-      "name": "楚汉骄雄",
-      "group": "其他",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "https://live.metshop.top/huya/29465854"
     },
     {
       "channel": "江苏卫视",
@@ -1006,16 +493,6 @@
       "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=jxwshd"
     },
     {
-      "channel": "河北4K",
-      "name": "河北4K",
-      "group": "其他",
-      "real": "3840x2160",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "https://event.pull.hebtv.com:443/live/live101.m3u8"
-    },
-    {
       "channel": "河北卫视",
       "name": "河北卫视",
       "group": "卫视",
@@ -1034,16 +511,6 @@
       "declared": 1080,
       "fallback": false,
       "url": "https://dxtx.hntv.tv/live/lypd.m3u8?txSecret=10c771842a0be59e8b575d765173ec96&txTime=7B923E0A&wsSecret=985ebb910dd1e9ad9603ffd7670bd155&wsTime=1791183481"
-    },
-    {
-      "channel": "洗冤录",
-      "name": "洗冤录",
-      "group": "其他",
-      "real": "1920x1072",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "https://live.metshop.top/huya/29465851"
     },
     {
       "channel": "浙江卫视",
@@ -1066,76 +533,6 @@
       "url": "http://ali-xwl.cztv.com/live/channel4k2160p.m3u8"
     },
     {
-      "channel": "浙江国际",
-      "name": "浙江国际",
-      "group": "其他",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "https://ali-m-l.cztv.com/channels/lantian/channel010/1080p.m3u8"
-    },
-    {
-      "channel": "浙江少儿",
-      "name": "浙江少儿",
-      "group": "地方台",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "https://ali-m-l.cztv.com/channels/lantian/channel008/1080p.m3u8"
-    },
-    {
-      "channel": "浙江教科影视",
-      "name": "浙江教科影视",
-      "group": "地方台",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "https://ali-m-l.cztv.com/channels/lantian/channel004/1080p.m3u8"
-    },
-    {
-      "channel": "浙江新闻",
-      "name": "浙江新闻",
-      "group": "地方台",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "https://ali-m-l.cztv.com/channels/lantian/channel007/1080p.m3u8"
-    },
-    {
-      "channel": "浙江民生休闲",
-      "name": "浙江民生休闲",
-      "group": "其他",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "https://ali-m-l.cztv.com/channels/lantian/channel006/1080p.m3u8"
-    },
-    {
-      "channel": "浙江经济生活",
-      "name": "浙江经济生活",
-      "group": "地方台",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "https://ali-m-l.cztv.com/channels/lantian/channel003/1080p.m3u8"
-    },
-    {
-      "channel": "海东综合频道",
-      "name": "海东综合频道",
-      "group": "地方台",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "https://hls-hdapp.hdhhy.cn/ashh-tv/zhds.m3u8?sign=26c873e6e3d94ba02aa78c0fbf326dfd&t=1886228277"
-    },
-    {
       "channel": "海南卫视",
       "name": "海南卫视",
       "group": "卫视",
@@ -1146,16 +543,6 @@
       "url": "http://110.72.84.64:808/hls/1/index.m3u8"
     },
     {
-      "channel": "海峡卫视",
-      "name": "海峡卫视",
-      "group": "卫视",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "http://r.jdshipin.com/WtYt3"
-    },
-    {
       "channel": "深圳卫视",
       "name": "深圳卫视",
       "group": "卫视",
@@ -1164,26 +551,6 @@
       "declared": 1080,
       "fallback": false,
       "url": "http://112.123.243.37:50085/tsfile/live/1000_1.m3u8?key=txiptv&playlive=0&authid=0"
-    },
-    {
-      "channel": "港台电视31",
-      "name": "港台电视31",
-      "group": "其他",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "https://cdn5.163189.xyz/live/rthk31/stream.m3u8"
-    },
-    {
-      "channel": "港台电视32",
-      "name": "港台电视32",
-      "group": "其他",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "https://cdn5.163189.xyz/live/rthk32/stream.m3u8"
     },
     {
       "channel": "湖南卫视",
@@ -1206,26 +573,6 @@
       "url": "http://hlsal-ldvt.qing.mgtv.com/nn_live/nn_x64/Y2RuZXhfaWQ9YWxfaGxzX2xkdnQmZT02OTE0NjA0JnY9MSZpZD1ITldTWkdTVCZzPTcwN2RiYTc2YzJjNmJmMTQ4MmUyZGYzOWU2NWM3YWFi/HNWSZGST.m3u8"
     },
     {
-      "channel": "灌篮高手",
-      "name": "灌篮高手",
-      "group": "其他",
-      "real": "960x720",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "https://live.metshop.top/yy/1382735626"
-    },
-    {
-      "channel": "环球旅游",
-      "name": "环球旅游",
-      "group": "其他",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "http://120.76.248.139/live/bfgd/4200000147.m3u8"
-    },
-    {
       "channel": "甘肃卫视",
       "name": "甘肃卫视",
       "group": "卫视",
@@ -1234,126 +581,6 @@
       "declared": 1080,
       "fallback": false,
       "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=gswshd"
-    },
-    {
-      "channel": "笑看风云",
-      "name": "笑看风云",
-      "group": "其他",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "https://live.metshop.top/huya/29465858"
-    },
-    {
-      "channel": "精灵宝可梦",
-      "name": "精灵宝可梦",
-      "group": "其他",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "https://live.metshop.top/huya/23749096"
-    },
-    {
-      "channel": "纪实科教",
-      "name": "纪实科教",
-      "group": "地方台",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "http://120.76.248.139/live/bfgd/4200000113.m3u8"
-    },
-    {
-      "channel": "纬来精采台",
-      "name": "纬来精采台",
-      "group": "其他",
-      "real": "1280x720",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "http://61.221.215.25:8800/hls/48/index.m3u8"
-    },
-    {
-      "channel": "美亚C+",
-      "name": "美亚C+",
-      "group": "其他",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "http://ottproxy2.ist.ooo/livehls/MOB-U1-NO/03.m3u8"
-    },
-    {
-      "channel": "苏州4K",
-      "name": "苏州4K",
-      "group": "其他",
-      "real": "1280x720",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "https://live-auth.51kandianshi.com/szgd/csztv4k_hd.m3u8"
-    },
-    {
-      "channel": "苏州文化生活",
-      "name": "苏州文化生活",
-      "group": "地方台",
-      "real": "1280x720",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "https://live-auth.51kandianshi.com/szgd/csztv3.m3u8"
-    },
-    {
-      "channel": "苏州新闻综合",
-      "name": "苏州新闻综合",
-      "group": "地方台",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "https://live-auth.51kandianshi.com/szgd/csztv1.m3u8"
-    },
-    {
-      "channel": "苏州生活资讯",
-      "name": "苏州生活资讯",
-      "group": "地方台",
-      "real": "1280x720",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "https://live-auth.51kandianshi.com/szgd/csztv5.m3u8"
-    },
-    {
-      "channel": "苏州社会经济",
-      "name": "苏州社会经济",
-      "group": "地方台",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "https://live-auth.51kandianshi.com/szgd/csztv2.m3u8"
-    },
-    {
-      "channel": "荥经综合",
-      "name": "荥经综合",
-      "group": "地方台",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "https://m3u8channel-yj.yunxya.com/nmip-media/channellive/channel101140/playlist.m3u8"
-    },
-    {
-      "channel": "西宁新闻综合",
-      "name": "西宁新闻综合",
-      "group": "地方台",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "https://liveout.xntv.tv/a65jur/96iln2.m3u8"
     },
     {
       "channel": "西藏卫视",
@@ -1366,26 +593,6 @@
       "url": "http://59.39.89.130:60901/tsfile/live/0125_3.m3u8?key=txiptv&playlive=1&authid=0"
     },
     {
-      "channel": "谈判专家",
-      "name": "谈判专家",
-      "group": "其他",
-      "real": "1280x720",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "https://live.metshop.top/yy/1382735560"
-    },
-    {
-      "channel": "贝爷求生",
-      "name": "贝爷求生",
-      "group": "其他",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "http://www.goodiptv.club/douyu/9661369"
-    },
-    {
       "channel": "贵州卫视",
       "name": "贵州卫视",
       "group": "卫视",
@@ -1394,16 +601,6 @@
       "declared": 1080,
       "fallback": false,
       "url": "http://112.123.243.37:50085/tsfile/live/0130_2.m3u8?key=txiptv&playlive=0&authid=0"
-    },
-    {
-      "channel": "辽宁公共",
-      "name": "辽宁公共",
-      "group": "地方台",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "http://120.76.248.139/live/bfgd/4200000077.m3u8"
     },
     {
       "channel": "辽宁卫视",
@@ -1416,96 +613,6 @@
       "url": "http://112.123.243.37:50085/tsfile/live/0126_1.m3u8?key=txiptv&playlive=0&authid=0"
     },
     {
-      "channel": "辽宁影视剧",
-      "name": "辽宁影视剧",
-      "group": "地方台",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "http://120.76.248.139/live/bfgd/4200000070.m3u8"
-    },
-    {
-      "channel": "辽宁教育青少",
-      "name": "辽宁教育青少",
-      "group": "其他",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "http://120.76.248.139/live/bfgd/4200000075.m3u8"
-    },
-    {
-      "channel": "辽宁生活",
-      "name": "辽宁生活",
-      "group": "地方台",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "http://120.76.248.139/live/bfgd/4200000073.m3u8"
-    },
-    {
-      "channel": "辽宁经济",
-      "name": "辽宁经济",
-      "group": "地方台",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "http://120.76.248.139/live/bfgd/4200000076.m3u8"
-    },
-    {
-      "channel": "辽宁都市",
-      "name": "辽宁都市",
-      "group": "地方台",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "http://120.76.248.139/live/bfgd/4200000610.m3u8"
-    },
-    {
-      "channel": "邢台生活",
-      "name": "邢台生活",
-      "group": "地方台",
-      "real": "1280x720",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "https://jwcdnqx.hebyun.com.cn/live/xtcsshpd/1500k/tzwj_video.m3u8"
-    },
-    {
-      "channel": "邢台综合",
-      "name": "邢台综合",
-      "group": "地方台",
-      "real": "1280x720",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "http://jwplay.hebyun.com.cn/live/xtsrmtzs/1500k/tzwj_video.m3u8"
-    },
-    {
-      "channel": "邯郸公共频道",
-      "name": "邯郸公共频道",
-      "group": "地方台",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "https://jwcdnqx.hebyun.com.cn/live/hdgg/1500k/tzwj_video.m3u8"
-    },
-    {
-      "channel": "邯郸科技教育",
-      "name": "邯郸科技教育",
-      "group": "其他",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "https://jwcdnqx.hebyun.com.cn/live/hdkj/1500k/tzwj_video.m3u8"
-    },
-    {
       "channel": "重庆卫视",
       "name": "重庆卫视",
       "group": "卫视",
@@ -1514,106 +621,6 @@
       "declared": 1080,
       "fallback": false,
       "url": "http://115.57.90.137:85/tsfile/live/0142_1.m3u8?key=txiptv&playlive=1&authid=0"
-    },
-    {
-      "channel": "野蛮亲家",
-      "name": "野蛮亲家",
-      "group": "其他",
-      "real": "1280x720",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "https://live.metshop.top/huya/23863796"
-    },
-    {
-      "channel": "金川新闻综合",
-      "name": "金川新闻综合",
-      "group": "地方台",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "http://live.jinchuanrmt.com:90/live/zhxw.m3u8?zsicd"
-    },
-    {
-      "channel": "金庸武侠",
-      "name": "金庸武侠",
-      "group": "其他",
-      "real": "1280x720",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "https://live.metshop.top/huya/11342435"
-    },
-    {
-      "channel": "金枝欲孽",
-      "name": "金枝欲孽",
-      "group": "其他",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "https://live.metshop.top/huya/29465847"
-    },
-    {
-      "channel": "鉴证实录",
-      "name": "鉴证实录",
-      "group": "其他",
-      "real": "1280x720",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "https://live.metshop.top/huya/23903183"
-    },
-    {
-      "channel": "钱江都市",
-      "name": "钱江都市",
-      "group": "地方台",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "https://ali-m-l.cztv.com/channels/lantian/channel002/1080p.m3u8"
-    },
-    {
-      "channel": "长影频道",
-      "name": "长影频道",
-      "group": "其他",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "http://tpc.x3322.net:9901/tsfile/live/1010_1.m3u8"
-    },
-    {
-      "channel": "陀枪师姐",
-      "name": "陀枪师姐",
-      "group": "其他",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "https://live.metshop.top/huya/29465857"
-    },
-    {
-      "channel": "雅安新闻综合",
-      "name": "雅安新闻综合",
-      "group": "地方台",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "https://play.yunxya.com/channellive/xinwen.m3u8"
-    },
-    {
-      "channel": "青川综合",
-      "name": "青川综合",
-      "group": "地方台",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "http://qcfile.qcrmt.com/nmip-media/channellive/channel100933/playlist.m3u8"
     },
     {
       "channel": "青海卫视",
@@ -1626,26 +633,6 @@
       "url": "http://38.75.136.137:98/gslb/dsdqpub/qhws.m3u8?auth=testpub"
     },
     {
-      "channel": "青田电视台",
-      "name": "青田电视台",
-      "group": "其他",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "http://l.cztvcloud.com/channels/lantian/SXqingtian1/720p.m3u8"
-    },
-    {
-      "channel": "鹿鼎记",
-      "name": "鹿鼎记",
-      "group": "其他",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "https://live.metshop.top/huya/23650774"
-    },
-    {
       "channel": "黑龙江卫视",
       "name": "黑龙江卫视",
       "group": "卫视",
@@ -1654,16 +641,6 @@
       "declared": 1080,
       "fallback": false,
       "url": "http://101.66.195.58:9901/tsfile/live/0143_1.m3u8?key=txiptv&playlive=0&authid=0"
-    },
-    {
-      "channel": "龙泉新闻综合",
-      "name": "龙泉新闻综合",
-      "group": "地方台",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 0,
-      "fallback": false,
-      "url": "http://l.cztvcloud.com/channels/lantian/SXlongquan1/720p.m3u8"
     }
   ]
 }
