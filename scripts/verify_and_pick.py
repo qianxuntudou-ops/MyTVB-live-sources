@@ -283,7 +283,7 @@ def write_outputs(picked: list, lowres_names: list, stats: dict, source_date: st
         "# 每频道一条最高画质可播源 | 生成: %s | 上游快照: %s" % (now, source_date),
         "# 筛选: 标注<720 不探测; ffprobe 实测真实分辨率; 同频道择优",
     ]
-    order = {"央视": 0, "卫视": 1, "付费": 2}
+    order = {"央视": 0, "卫视": 1, "凤凰": 2, "付费": 3}
     for it in sorted(picked, key=lambda x: (order.get(x["group"], 9), x["channel"])):
         lines.append(
             '#EXTINF:-1 tvg-name="{name}[{h}][{codec}]{fb}{fmt}"{ua} group-title="{group}",{name}'.format(
@@ -356,9 +356,8 @@ def main():
         uniq.append(it)
     print("URL 去重: %d → %d" % (len(all_items), len(uniq)))
 
-    # 无标注上游分组名很杂（APTV专享/港澳代理…），按频道名重新归类
-    LOCAL_HINTS = ("综合", "新闻", "都市", "公共", "科教", "文体", "生活", "经济",
-                   "政法", "纪实", "纪录", "农业", "少儿", "影视", "交通", "党建")
+    # 无标注上游分组名很杂（APTV专享/港澳代理…），按频道名重新归类。
+    # 只收央视/卫视/凤凰：地方台（综合/新闻/影视…）与外台/轮播一律 DROP，不进候选。
     for it in uniq:
         if it["group"] in ("auto", ""):
             ch, nm = it["channel"], it["name"]
@@ -367,12 +366,12 @@ def main():
             elif "卫视" in nm:
                 it["group"] = "卫视"
             elif "凤凰" in nm:
-                it["group"] = "付费"
-            elif any(h in nm for h in LOCAL_HINTS):
-                it["group"] = "地方台"
+                it["group"] = "凤凰"
             else:
-                # 外国台/剧集轮播等非目标频道：保留在「其他」，不混入三类主分组
-                it["group"] = "其他"
+                it["group"] = "DROP"
+        # 付费组当前只有凤凰三台，按内容直接叫「凤凰」；将来有别家付费台仍留在「付费」
+        elif it["group"] == "付费" and "凤凰" in it["name"]:
+            it["group"] = "凤凰"
 
     # 点播/轮播过滤同时看频道名与上游分组名（如「点播电影」组、「电视剧频道」里的剧集轮播）
     def live_ok(it) -> bool:
@@ -380,14 +379,20 @@ def main():
 
     # 只留 [S]（有标注时）且标注 >= 720；未标注(height=0)的留作候补；
     # 排除点播/轮播类频道（多上游混入大量「X电影/X剧场」非直播台）
+    # 分组白名单：地方台/其他按要求不收录（app 端只展示这几个分组）
+    KEEP_GROUPS = ("央视", "卫视", "凤凰", "付费")
     usable = [i for i in uniq
               if i["verified"] and (i["height"] == 0 or i["height"] >= MIN_HEIGHT)
-              and live_ok(i)]
+              and i["group"] in KEEP_GROUPS and live_ok(i)]
+    dropped_group = len([i for i in uniq if i["group"] == "DROP"])
     lowres_names = sorted({i["name"] for i in uniq if i["verified"] and 0 < i["height"] < MIN_HEIGHT})
     excluded_ondemand = len([i for i in uniq if not live_ok(i)])
-    print("候选: %d 条（丢弃标注<720: %d 条: %s；排除点播/轮播: %d 条；未验证: %d 条）"
+    print("候选: %d 条（丢弃标注<720: %d 条: %s；排除点播/轮播: %d 条；"
+          "非目标分组(地方台/其他): %d 条；未验证: %d 条）"
           % (len(usable), len(lowres_names), ",".join(lowres_names[:10]) or "无",
-             excluded_ondemand, len([i for i in uniq if not i["verified"]])))
+             excluded_ondemand, dropped_group, len([i for i in uniq if not i["verified"]])))
+    print("分组分布: %s" % {g: sum(1 for i in usable if i["group"] == g)
+                        for g in KEEP_GROUPS})
 
     # 按频道归组
     by_channel = {}
