@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-01 01:15 UTC",
+  "generated_at": "2026-12-01 10:21 UTC",
   "source_snapshot": "2026-11-30 05:26:15",
-  "channels_kept": 49,
+  "channels_kept": 51,
   "skipped_lowres_declared": 139,
-  "probe_total": 59,
-  "probe_failed": 10,
+  "probe_total": 57,
+  "probe_failed": 6,
   "probe_lowres_real": 0,
   "res_distribution": {
-    "1080p": 47,
-    "720p": 2
+    "1080p": 50,
+    "720p": 1
   },
   "channels": [
     {
@@ -117,7 +117,7 @@
       "real": "1920x1080",
       "codec": "h264",
       "declared": 1080,
-      "url": "http://113.90.154.189:9901/tsfile/live/0004_1.m3u8?key=txiptv&playlive=1&authid=0"
+      "url": "http://60.223.94.153:9003/hls/4/index.m3u8"
     },
     {
       "channel": "CCTV5",
@@ -219,6 +219,15 @@
       "url": "http://221.7.175.154:8445/tsfile/live/1021_1.m3u8?key=txiptv&playlive=1&authid=0"
     },
     {
+      "channel": "凤凰香港",
+      "name": "凤凰香港",
+      "group": "付费",
+      "real": "1280x720",
+      "codec": "h264",
+      "declared": 720,
+      "url": "https://epg.pw/stream/5f16dc7fc8aaaed3205516c63e4a8c24bca9dbba1181684244729cf574505b0e.m3u8"
+    },
+    {
       "channel": "北京卫视",
       "name": "北京卫视",
       "group": "卫视",
@@ -231,7 +240,7 @@
       "channel": "吉林卫视",
       "name": "吉林卫视",
       "group": "卫视",
-      "real": "1280x720",
+      "real": "1920x1080",
       "codec": "h264",
       "declared": 1080,
       "url": "http://107.150.60.122/live/jlwshd.m3u8"
@@ -330,7 +339,7 @@
       "channel": "江西卫视",
       "name": "江西卫视",
       "group": "卫视",
-      "real": "1280x720",
+      "real": "1920x1080",
       "codec": "h264",
       "declared": 1080,
       "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=jxwshd"
@@ -379,6 +388,15 @@
       "codec": "h264",
       "declared": 1080,
       "url": "http://112.123.243.37:50085/tsfile/live/1000_1.m3u8?key=txiptv&playlive=0&authid=0"
+    },
+    {
+      "channel": "湖北卫视",
+      "name": "湖北卫视",
+      "group": "卫视",
+      "real": "1920x1080",
+      "codec": "h264",
+      "declared": 1080,
+      "url": "http://60.223.94.153:9003/hls/32/index.m3u8"
     },
     {
       "channel": "湖南卫视",
