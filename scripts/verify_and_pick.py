@@ -98,6 +98,11 @@ def norm_channel(name: str) -> str:
     return n
 
 
+def natural_key(name: str):
+    """自然排序键：CCTV2 排在 CCTV10 前面（字符串字典序会把 10/11 排到 2 前面）。"""
+    return [int(t) if t.isdigit() else t for t in re.split(r"(\d+)", name)]
+
+
 def fetch(url: str, retries: int = 4) -> str:
     """拉取上游文件，SSL/网络抖动重试（代理或 GitHub 偶发 EOF）。"""
     last = None
@@ -298,7 +303,7 @@ def write_outputs(picked: list, lowres_names: list, stats: dict, source_date: st
         "# 筛选: 标注<720 不探测; ffprobe 实测真实分辨率; 同频道择优",
     ]
     order = {"央视": 0, "卫视": 1, "凤凰": 2, "付费": 3}
-    for it in sorted(picked, key=lambda x: (order.get(x["group"], 9), x["channel"])):
+    for it in sorted(picked, key=lambda x: (order.get(x["group"], 9), natural_key(x["channel"]))):
         lines.append(
             '#EXTINF:-1 tvg-name="{name}[{h}][{codec}]{fb}{fmt}"{ua} group-title="{group}",{name}'.format(
                 name=it["name"], h=it["real_h"], codec=it["codec"].upper(), group=it["group"],
