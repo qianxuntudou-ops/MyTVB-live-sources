@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01 01:19 UTC",
+  "generated_at": "2026-12-01 01:29 UTC",
   "source_snapshot": "2026-11-30 05:26:15",
   "channels_kept": 58,
   "skipped_lowres_declared": 48,
@@ -54,11 +54,11 @@
     "黑龙江卫视"
   ],
   "probe_total": 115,
-  "probe_failed": 56,
-  "probe_lowres_real": 1,
+  "probe_failed": 54,
+  "probe_lowres_real": 3,
   "res_distribution": {
-    "1080p": 51,
-    "720p": 5,
+    "1080p": 50,
+    "720p": 6,
     "2160p": 2
   },
   "channels": [
@@ -110,7 +110,7 @@
       "codec": "h264",
       "declared": 1080,
       "fallback": false,
-      "url": "https://event.pull.hebtv.com/jishi/cp1.m3u8"
+      "url": "http://58.54.146.106:85/tsfile/live/0013_1.m3u8?key=txiptv&playlive=1&authid=0"
     },
     {
       "channel": "CCTV14",
@@ -273,6 +273,16 @@
       "url": "https://english-livetx.cgtn.com/hls/yypdjlctzb_hd.m3u8"
     },
     {
+      "channel": "TVGID=\"河北卫视\"TVGNAME=\"河北卫视\"TVGLOGO=\"HTTPS://GITEE.COM/SUXUANG/LOGO/RAW/MASTER/MYLOGO/河北卫视.PNG\"GROUPTITLE=\"卫视频道\",河北卫视",
+      "name": "河北卫视",
+      "group": "卫视",
+      "real": "1920x1080",
+      "codec": "h264",
+      "declared": 0,
+      "fallback": false,
+      "url": "http://120.76.248.139/live/bfgd/4200000108.m3u8"
+    },
+    {
       "channel": "东南卫视",
       "name": "东南卫视",
       "group": "卫视",
@@ -358,9 +368,9 @@
       "group": "凤凰",
       "real": "1280x720",
       "codec": "h264",
-      "declared": 0,
+      "declared": 720,
       "fallback": false,
-      "url": "http://43.152.224.209/qctv.fengshows.cn/live/0701phk72.flv"
+      "url": "https://epg.pw/stream/5f16dc7fc8aaaed3205516c63e4a8c24bca9dbba1181684244729cf574505b0e.m3u8"
     },
     {
       "channel": "北京卫视",
@@ -376,21 +386,11 @@
       "channel": "吉林卫视",
       "name": "吉林卫视",
       "group": "卫视",
-      "real": "1920x1080",
+      "real": "1280x720",
       "codec": "h264",
       "declared": 1080,
       "fallback": false,
       "url": "http://107.150.60.122/live/jlwshd.m3u8"
-    },
-    {
-      "channel": "四川卫视",
-      "name": "四川卫视",
-      "group": "卫视",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 1080,
-      "fallback": false,
-      "url": "http://218.13.139.26:9901/tsfile/live/0123_1.m3u8?key=txiptv&playlive=1&authid=0"
     },
     {
       "channel": "天津卫视",
