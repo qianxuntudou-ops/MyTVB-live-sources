@@ -89,18 +89,56 @@ def clean_name(raw: str) -> str:
 
 
 def norm_channel(name: str) -> str:
-    """频道名归一化：去标注/空格/横线，CCTV1 综合→CCTV1。"""
+    """频道名归一化：去标注/空格/横线/高清后缀，CCTV1 综合→CCTV1、河北卫视HD→河北卫视。"""
     n = re.sub(r"\[[^\]]*\]", "", name).strip()
     n = n.upper().replace("-", "").replace(" ", "").replace("　", "")
-    m = re.match(r"CCTV(\d+)\+?", n)
+    # 同一台的上游 HD/高清写法要合并，否则会当成两个频道各出一条（清单里重复出现）
+    n = re.sub(r"(HD|高清|超清)$", "", n)
+    m = re.match(r"CCTV(\d+)(\+)?", n)
     if m:
-        return "CCTV" + m.group(1)
+        # CCTV5+ 是独立频道（体育赛事），不能并进 CCTV5
+        return "CCTV" + m.group(1) + ("+" if m.group(2) else "")
     return n
 
 
 def natural_key(name: str):
     """自然排序键：CCTV2 排在 CCTV10 前面（字符串字典序会把 10/11 排到 2 前面）。"""
     return [int(t) if t.isdigit() else t for t in re.split(r"(\d+)", name)]
+
+
+# 卫视排序（2026-12-01 用户问「TV 一般怎么排地方台」）：
+# 按行政区划顺序排，同省相邻、4K/高清衍生紧跟母台——主流 IPTV 清单的通行做法。
+# 运营商机顶盒是按自家频道号编排，各省不同，第三方清单照搬不了。
+PROVINCE_ORDER = [
+    "北京", "天津", "河北", "山西", "内蒙古", "辽宁", "吉林", "黑龙江",
+    "上海", "江苏", "浙江", "安徽", "福建", "江西", "山东", "河南",
+    "湖北", "湖南", "广东", "广西", "海南", "重庆", "四川", "贵州",
+    "云南", "西藏", "陕西", "甘肃", "青海", "宁夏", "新疆",
+    "香港", "澳门", "台湾",
+]
+# 台名看不出省份的按归属映射（如东南卫视=福建、深圳卫视=广东）
+SATELLITE_ALIAS = {
+    "东方卫视": "上海", "东南卫视": "福建",
+    "深圳卫视": "广东", "珠江卫视": "广东", "大湾区卫视": "广东", "南方卫视": "广东",
+    "厦门卫视": "福建", "海峡卫视": "福建",
+    "延边卫视": "吉林", "兵团卫视": "新疆", "农林卫视": "陕西", "黄河卫视": "山西",
+    "星空卫视": "香港", "香港卫视": "香港",
+    "莲花卫视": "澳门", "澳亚卫视": "澳门", "澳门卫视": "澳门",
+    "人间卫视": "台湾",
+}
+
+
+def satellite_key(name: str):
+    """卫视排序键：(行政区划序号, 是否本省主台, 自然序)。主台在前，4K/衍生台紧随其后。"""
+    region = SATELLITE_ALIAS.get(name)
+    if region is None:
+        for p in PROVINCE_ORDER:
+            if name.startswith(p):
+                region = p
+                break
+    idx = PROVINCE_ORDER.index(region) if region in PROVINCE_ORDER else len(PROVINCE_ORDER)
+    tier = 0 if name == "%s卫视" % region else 1
+    return (idx, tier, natural_key(name))
 
 
 def fetch(url: str, retries: int = 4) -> str:
@@ -303,7 +341,14 @@ def write_outputs(picked: list, lowres_names: list, stats: dict, source_date: st
         "# 筛选: 标注<720 不探测; ffprobe 实测真实分辨率; 同频道择优",
     ]
     order = {"央视": 0, "卫视": 1, "凤凰": 2, "付费": 3}
-    for it in sorted(picked, key=lambda x: (order.get(x["group"], 9), natural_key(x["channel"]))):
+
+    def output_key(it):
+        if it["group"] == "卫视":
+            # 省级卫视按行政区划（北京→天津→…→港澳台），同省 4K/高清紧跟母台
+            return (order["卫视"], satellite_key(it["name"]))
+        return (order.get(it["group"], 9), natural_key(it["channel"]))
+
+    for it in sorted(picked, key=output_key):
         lines.append(
             '#EXTINF:-1 tvg-name="{name}[{h}][{codec}]{fb}{fmt}"{ua} group-title="{group}",{name}'.format(
                 name=it["name"], h=it["real_h"], codec=it["codec"].upper(), group=it["group"],
