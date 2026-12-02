@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-01 10:21 UTC",
-  "source_snapshot": "2026-11-30 05:26:15",
-  "channels_kept": 51,
-  "skipped_lowres_declared": 139,
-  "probe_total": 57,
-  "probe_failed": 6,
+  "generated_at": "2026-12-02 10:38 UTC",
+  "source_snapshot": "2026-12-02 05:34:15",
+  "channels_kept": 54,
+  "skipped_lowres_declared": 165,
+  "probe_total": 54,
+  "probe_failed": 0,
   "probe_lowres_real": 0,
   "res_distribution": {
-    "1080p": 50,
-    "720p": 1
+    "1080p": 51,
+    "720p": 3
   },
   "channels": [
     {
@@ -18,7 +18,7 @@
       "real": "1920x1080",
       "codec": "h264",
       "declared": 1080,
-      "url": "http://222.240.44.42:12810/newlive/live/hls/1/live.m3u8"
+      "url": "http://101.66.194.188:9901/tsfile/live/0001_1.m3u8?key=txiptv&playlive=0&authid=0"
     },
     {
       "channel": "CCTV10",
@@ -27,7 +27,7 @@
       "real": "1920x1080",
       "codec": "h264",
       "declared": 1080,
-      "url": "http://113.90.154.189:9901/tsfile/live/0010_1.m3u8?key=txiptv&playlive=1&authid=0"
+      "url": "http://101.66.198.250:9901/tsfile/live/0010_1.m3u8?key=txiptv&playlive=0&authid=0"
     },
     {
       "channel": "CCTV11",
@@ -36,7 +36,7 @@
       "real": "1920x1080",
       "codec": "h264",
       "declared": 1080,
-      "url": "http://58.54.146.106:85/tsfile/live/0011_1.m3u8?key=txiptv&playlive=1&authid=0"
+      "url": "http://112.123.243.37:50085/tsfile/live/0012_1.m3u8?key=txiptv&playlive=0&authid=0"
     },
     {
       "channel": "CCTV12",
@@ -45,7 +45,7 @@
       "real": "1920x1080",
       "codec": "h264",
       "declared": 1080,
-      "url": "http://101.66.198.121:9901/tsfile/live/0012_1.m3u8?key=txiptv&playlive=0&authid=0"
+      "url": "http://101.66.194.217:9901/tsfile/live/0012_1.m3u8?key=txiptv&playlive=0&authid=0"
     },
     {
       "channel": "CCTV13",
@@ -54,7 +54,7 @@
       "real": "1920x1080",
       "codec": "h264",
       "declared": 1080,
-      "url": "https://event.pull.hebtv.com/jishi/cp1.m3u8"
+      "url": "http://101.66.194.217:9901/tsfile/live/0013_1.m3u8?key=txiptv&playlive=0&authid=0"
     },
     {
       "channel": "CCTV14",
@@ -63,7 +63,7 @@
       "real": "1920x1080",
       "codec": "h264",
       "declared": 1080,
-      "url": "http://101.66.198.121:9901/tsfile/live/0014_1.m3u8?key=txiptv&playlive=0&authid=0"
+      "url": "http://101.66.194.188:9901/tsfile/live/0014_1.m3u8?key=txiptv&playlive=0&authid=0"
     },
     {
       "channel": "CCTV15",
@@ -72,16 +72,16 @@
       "real": "1920x1080",
       "codec": "h264",
       "declared": 1080,
-      "url": "http://58.54.146.106:85/tsfile/live/0015_1.m3u8?key=txiptv&playlive=1&authid=0"
+      "url": "http://115.57.90.137:85/tsfile/live/0015_1.m3u8?key=txiptv&playlive=1&authid=0"
     },
     {
       "channel": "CCTV16",
       "name": "CCTV16",
       "group": "央视",
-      "real": "1920x1080",
+      "real": "1280x720",
       "codec": "h264",
-      "declared": 1080,
-      "url": "http://183.129.255.66:8480/hls/17/index.m3u8"
+      "declared": 720,
+      "url": "http://38.75.136.137:98/gslb/dsdqbv/cctv16hd.m3u8?auth=test20251009"
     },
     {
       "channel": "CCTV17",
@@ -90,7 +90,7 @@
       "real": "1920x1080",
       "codec": "h264",
       "declared": 1080,
-      "url": "http://218.13.139.26:9901/tsfile/live/0017_1.m3u8?key=txiptv&playlive=1&authid=0"
+      "url": "http://113.90.154.189:9901/tsfile/live/0017_1.m3u8?key=txiptv&playlive=1&authid=0"
     },
     {
       "channel": "CCTV2",
@@ -99,7 +99,7 @@
       "real": "1920x1080",
       "codec": "h264",
       "declared": 1080,
-      "url": "http://112.123.243.37:50085/tsfile/live/0002_1.m3u8?key=txiptv&playlive=0&authid=0"
+      "url": "https://p2.bdstatic.com/rtmp.liveshow.lss-user.baidubce.com/live/stream_bduid_6488563992_8982723413/merged_1707497046297_88536_25144_41936.m3u8"
     },
     {
       "channel": "CCTV3",
@@ -108,7 +108,7 @@
       "real": "1920x1080",
       "codec": "h264",
       "declared": 1080,
-      "url": "http://112.123.243.37:50085/tsfile/live/0003_1.m3u8?key=txiptv&playlive=0&authid=0"
+      "url": "http://120.40.39.246:352/newlive/live/hls/3/live.m3u8"
     },
     {
       "channel": "CCTV4",
@@ -117,7 +117,7 @@
       "real": "1920x1080",
       "codec": "h264",
       "declared": 1080,
-      "url": "http://60.223.94.153:9003/hls/4/index.m3u8"
+      "url": "http://58.54.146.106:85/tsfile/live/0004_1.m3u8?key=txiptv&playlive=1&authid=0"
     },
     {
       "channel": "CCTV5",
@@ -126,7 +126,7 @@
       "real": "1920x1080",
       "codec": "h264",
       "declared": 1080,
-      "url": "http://110.72.84.44:808/hls/38/index.m3u8"
+      "url": "http://38.75.136.137:98/gslb/dsdqpub/cctv5hd.m3u8?auth=testpub"
     },
     {
       "channel": "CCTV6",
@@ -135,7 +135,7 @@
       "real": "1920x1080",
       "codec": "h264",
       "declared": 1080,
-      "url": "http://120.40.39.246:352/newlive/live/hls/7/live.m3u8"
+      "url": "http://183.129.255.66:8480/hls/7/index.m3u8"
     },
     {
       "channel": "CCTV7",
@@ -144,7 +144,7 @@
       "real": "1920x1080",
       "codec": "h264",
       "declared": 1080,
-      "url": "http://221.7.175.154:8445/tsfile/live/1005_1.m3u8?key=txiptv&playlive=1&authid=0"
+      "url": "http://101.66.199.139:9901/tsfile/live/0007_1.m3u8?key=txiptv&playlive=0&authid=0"
     },
     {
       "channel": "CCTV8",
@@ -153,7 +153,7 @@
       "real": "1920x1080",
       "codec": "h264",
       "declared": 1080,
-      "url": "http://113.90.154.189:9901/tsfile/live/0008_1.m3u8?key=txiptv&playlive=1&authid=0"
+      "url": "http://101.66.194.188:9901/tsfile/live/0008_1.m3u8?key=txiptv&playlive=0&authid=0"
     },
     {
       "channel": "CCTV9",
@@ -162,7 +162,16 @@
       "real": "1920x1080",
       "codec": "h264",
       "declared": 1080,
-      "url": "http://218.13.139.26:9901/tsfile/live/0009_1.m3u8?key=txiptv&playlive=1&authid=0"
+      "url": "http://101.66.194.188:9901/tsfile/live/0009_1.m3u8?key=txiptv&playlive=0&authid=0"
+    },
+    {
+      "channel": "三沙卫视",
+      "name": "三沙卫视",
+      "group": "卫视",
+      "real": "1920x1080",
+      "codec": "h264",
+      "declared": 720,
+      "url": "http://107.150.60.122/live/ssws.m3u8"
     },
     {
       "channel": "东南卫视",
@@ -171,7 +180,7 @@
       "real": "1920x1080",
       "codec": "h264",
       "declared": 1080,
-      "url": "http://115.57.90.137:85/tsfile/live/0137_1.m3u8?key=txiptv&playlive=1&authid=0"
+      "url": "http://live.zohi.tv/video/s10001-fztv-3/index.m3u8"
     },
     {
       "channel": "东方卫视",
@@ -180,7 +189,7 @@
       "real": "1920x1080",
       "codec": "h264",
       "declared": 1080,
-      "url": "http://112.123.243.37:50085/tsfile/live/0124_1.m3u8?key=txiptv&playlive=0&authid=0"
+      "url": "http://101.66.194.217:9901/tsfile/live/0018_1.m3u8?key=txiptv&playlive=0&authid=0"
     },
     {
       "channel": "云南卫视",
@@ -189,7 +198,7 @@
       "real": "1920x1080",
       "codec": "h264",
       "declared": 1080,
-      "url": "http://204.12.221.218:8181/3m1080p/ynws.m3u8"
+      "url": "http://198.204.228.26/live/ynwshd.m3u8"
     },
     {
       "channel": "兵团卫视",
@@ -207,7 +216,7 @@
       "real": "1920x1080",
       "codec": "h264",
       "declared": 1080,
-      "url": "http://222.71.55.147:9901/tsfile/live/0109_1.m3u8?key=txiptv&playlive=0&authid=0"
+      "url": "http://play1-qk.nmtv.cn/live/1769652018126032.m3u8"
     },
     {
       "channel": "凤凰资讯",
@@ -234,13 +243,13 @@
       "real": "1920x1080",
       "codec": "h264",
       "declared": 1080,
-      "url": "http://112.123.243.37:50085/tsfile/live/0127_1.m3u8?key=txiptv&playlive=0&authid=0"
+      "url": "http://58.54.146.106:85/tsfile/live/0122_1.m3u8?key=txiptv&playlive=1&authid=0"
     },
     {
       "channel": "吉林卫视",
       "name": "吉林卫视",
       "group": "卫视",
-      "real": "1920x1080",
+      "real": "1280x720",
       "codec": "h264",
       "declared": 1080,
       "url": "http://107.150.60.122/live/jlwshd.m3u8"
@@ -252,7 +261,7 @@
       "real": "1920x1080",
       "codec": "h264",
       "declared": 1080,
-      "url": "http://218.13.139.26:9901/tsfile/live/0123_1.m3u8?key=txiptv&playlive=1&authid=0"
+      "url": "http://101.66.194.217:9901/tsfile/live/0123_1.m3u8?key=txiptv&playlive=0&authid=0"
     },
     {
       "channel": "天津卫视",
@@ -261,7 +270,7 @@
       "real": "1920x1080",
       "codec": "h264",
       "declared": 1080,
-      "url": "http://112.123.243.37:50085/tsfile/live/0128_1.m3u8?key=txiptv&playlive=0&authid=0"
+      "url": "http://110.72.84.47:808/hls/1009/index.m3u8"
     },
     {
       "channel": "宁夏卫视",
@@ -288,7 +297,16 @@
       "real": "1920x1080",
       "codec": "h264",
       "declared": 1080,
-      "url": "http://112.123.243.37:50085/tsfile/live/0122_1.m3u8?key=txiptv&playlive=0&authid=0"
+      "url": "http://101.66.194.217:9901/tsfile/live/0131_1.m3u8?key=txiptv&playlive=0&authid=0"
+    },
+    {
+      "channel": "山西卫视",
+      "name": "山西卫视",
+      "group": "卫视",
+      "real": "1920x1080",
+      "codec": "h264",
+      "declared": 1080,
+      "url": "http://119.39.9.8:9901/tsfile/live/0118_1.m3u8"
     },
     {
       "channel": "广东卫视",
@@ -297,7 +315,7 @@
       "real": "1920x1080",
       "codec": "h264",
       "declared": 1080,
-      "url": "http://112.123.243.37:50085/tsfile/live/0135_1.m3u8?key=txiptv&playlive=0&authid=0"
+      "url": "http://101.66.194.217:9901/tsfile/live/0125_1.m3u8?key=txiptv&playlive=0&authid=0"
     },
     {
       "channel": "广西卫视",
@@ -315,7 +333,7 @@
       "real": "1920x1080",
       "codec": "h264",
       "declared": 1080,
-      "url": "https://srs.iyb983.cn:443/video/CYS/index.m3u8"
+      "url": "https://srs.iyb983.cn/video/CYS/index.m3u8"
     },
     {
       "channel": "新疆卫视",
@@ -342,7 +360,7 @@
       "real": "1920x1080",
       "codec": "h264",
       "declared": 1080,
-      "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=jxwshd"
+      "url": "http://198.204.228.26/live/jxwshd.m3u8"
     },
     {
       "channel": "河北卫视",
@@ -360,7 +378,7 @@
       "real": "1920x1080",
       "codec": "h264",
       "declared": 1080,
-      "url": "https://dxtx.hntv.tv/live/lypd.m3u8?txSecret=10c771842a0be59e8b575d765173ec96&txTime=7B923E0A&wsSecret=985ebb910dd1e9ad9603ffd7670bd155&wsTime=1791183481"
+      "url": "http://101.66.194.217:9901/tsfile/live/0139_1.m3u8?key=txiptv&playlive=0&authid=0"
     },
     {
       "channel": "浙江卫视",
@@ -369,7 +387,7 @@
       "real": "1920x1080",
       "codec": "h264",
       "declared": 1080,
-      "url": "http://112.123.243.37:50085/tsfile/live/0019_1.m3u8?key=txiptv&playlive=0&authid=0"
+      "url": "http://ali-xwl.cztv.com/live/channel011080Plxw.m3u8"
     },
     {
       "channel": "海南卫视",
@@ -378,7 +396,7 @@
       "real": "1920x1080",
       "codec": "h264",
       "declared": 1080,
-      "url": "http://110.72.84.64:808/hls/1/index.m3u8"
+      "url": "http://110.72.84.47:808/hls/1/index.m3u8"
     },
     {
       "channel": "深圳卫视",
@@ -387,7 +405,7 @@
       "real": "1920x1080",
       "codec": "h264",
       "declared": 1080,
-      "url": "http://112.123.243.37:50085/tsfile/live/1000_1.m3u8?key=txiptv&playlive=0&authid=0"
+      "url": "http://113.90.154.189:9901/tsfile/live/0126_1.m3u8?key=txiptv&playlive=1&authid=0"
     },
     {
       "channel": "湖北卫视",
@@ -396,7 +414,7 @@
       "real": "1920x1080",
       "codec": "h264",
       "declared": 1080,
-      "url": "http://60.223.94.153:9003/hls/32/index.m3u8"
+      "url": "http://101.66.194.217:9901/tsfile/live/0132_1.m3u8?key=txiptv&playlive=0&authid=0"
     },
     {
       "channel": "湖南卫视",
@@ -405,7 +423,7 @@
       "real": "1920x1080",
       "codec": "h264",
       "declared": 1080,
-      "url": "http://112.123.243.37:50085/tsfile/live/1002_1.m3u8?key=txiptv&playlive=0&authid=0"
+      "url": "http://58.54.146.106:85/tsfile/live/0128_1.m3u8?key=txiptv&playlive=1&authid=0"
     },
     {
       "channel": "甘肃卫视",
@@ -414,7 +432,7 @@
       "real": "1920x1080",
       "codec": "h264",
       "declared": 1080,
-      "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=gswshd"
+      "url": "http://58.56.162.102:4466/newlive/live/hls/46/live.m3u8"
     },
     {
       "channel": "西藏卫视",
@@ -423,7 +441,7 @@
       "real": "1920x1080",
       "codec": "h264",
       "declared": 1080,
-      "url": "http://59.39.89.130:60901/tsfile/live/0125_3.m3u8?key=txiptv&playlive=1&authid=0"
+      "url": "http://222.71.55.147:9901/tsfile/live/0111_1.m3u8?key=txiptv&playlive=0&authid=0"
     },
     {
       "channel": "贵州卫视",
@@ -432,7 +450,7 @@
       "real": "1920x1080",
       "codec": "h264",
       "declared": 1080,
-      "url": "http://112.123.243.37:50085/tsfile/live/0130_2.m3u8?key=txiptv&playlive=0&authid=0"
+      "url": "http://101.66.194.217:9901/tsfile/live/0120_1.m3u8?key=txiptv&playlive=0&authid=0"
     },
     {
       "channel": "辽宁卫视",
@@ -441,7 +459,7 @@
       "real": "1920x1080",
       "codec": "h264",
       "declared": 1080,
-      "url": "http://112.123.243.37:50085/tsfile/live/0126_1.m3u8?key=txiptv&playlive=0&authid=0"
+      "url": "http://101.66.194.217:9901/tsfile/live/0121_1.m3u8?key=txiptv&playlive=0&authid=0"
     },
     {
       "channel": "重庆卫视",
@@ -450,7 +468,16 @@
       "real": "1920x1080",
       "codec": "h264",
       "declared": 1080,
-      "url": "http://115.57.90.137:85/tsfile/live/0142_1.m3u8?key=txiptv&playlive=1&authid=0"
+      "url": "http://61.138.99.166:10080/hls/87/index.m3u8"
+    },
+    {
+      "channel": "陕西卫视",
+      "name": "陕西卫视",
+      "group": "卫视",
+      "real": "1920x1080",
+      "codec": "h264",
+      "declared": 1080,
+      "url": "http://222.71.55.147:85/tsfile/live/0136_1.m3u8?key=txiptv&playlive=0&authid=0"
     },
     {
       "channel": "青海卫视",
@@ -459,7 +486,7 @@
       "real": "1920x1080",
       "codec": "h264",
       "declared": 1080,
-      "url": "http://38.75.136.137:98/gslb/dsdqpub/qhws.m3u8?auth=testpub"
+      "url": "http://198.204.228.26/live/qhws.m3u8"
     },
     {
       "channel": "黑龙江卫视",
@@ -468,7 +495,7 @@
       "real": "1920x1080",
       "codec": "h264",
       "declared": 1080,
-      "url": "http://101.66.195.58:9901/tsfile/live/0143_1.m3u8?key=txiptv&playlive=0&authid=0"
+      "url": "http://112.123.243.37:50085/tsfile/live/0142_1.m3u8?key=txiptv&playlive=0&authid=0"
     }
   ]
 }
