@@ -19,7 +19,7 @@ jobs:
     # 国内网络访问运营商源更全；GitHub 托管 runner 在美国，部分国内源探测不到。
     # 有条件可换成自托管 runner：runs-on: [self-hosted, linux]
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - name: 检出
         uses: actions/checkout@v4
@@ -38,6 +38,9 @@ jobs:
       - name: 运行筛选
         run: python scripts/verify_and_pick.py
 
+      - name: 电台线路音质巡检
+        run: python scripts/probe_radio.py || echo "::warning::radio probe failed"
+
       - name: 提交结果
         run: |
           git config user.name "github-actions[bot]"
@@ -45,10 +48,24 @@ jobs:
           git add output/
           if git diff --cached --quiet; then
             echo "结果无变化，跳过提交"
-          else
-            git commit -m "chore: 每日源筛选 $(date -u +%F)"
-            git push
+            exit 0
           fi
+          git commit -m "chore: 每日源筛选 $(date -u +%F)"
+          # 与手动推送/并发运行撞车时 rebase 重试（最多 3 次）
+          for i in 1 2 3; do
+            if git push; then
+              echo "推送成功"
+              # 同步镜像到 main：已发布 app 拉的是 main 分支的 output/（CloudChannelSource /
+              # RadioRankSource），main 须与 master 同一提交；失败只告警，不影响主流程
+              git push origin HEAD:main || echo "::warning::mirror push to main failed"
+              exit 0
+            fi
+            echo "推送被拒，rebase 后重试第 $i 次"
+            git pull --rebase --autostash || true
+            sleep 3
+          done
+          echo "推送最终失败"
+          exit 1
 
       - name: 上传报告（便于排查）
         if: always()
