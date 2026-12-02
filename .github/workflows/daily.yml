@@ -19,7 +19,7 @@ jobs:
     # 国内网络访问运营商源更全；GitHub 托管 runner 在美国，部分国内源探测不到。
     # 有条件可换成自托管 runner：runs-on: [self-hosted, linux]
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - name: 检出
         uses: actions/checkout@v4
@@ -37,6 +37,9 @@ jobs:
 
       - name: 运行筛选
         run: python scripts/verify_and_pick.py
+
+      - name: 电台线路音质巡检
+        run: python scripts/probe_radio.py || echo "::warning::radio probe failed"
 
       - name: 提交结果
         run: |
