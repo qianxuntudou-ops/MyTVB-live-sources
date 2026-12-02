@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02 10:56 UTC",
+  "generated_at": "2026-12-02 17:12 UTC",
   "source_snapshot": "2026-12-02 05:34:15",
   "channels_kept": 62,
   "skipped_lowres_declared": 47,
@@ -52,12 +52,12 @@
     "青海卫视",
     "黑龙江卫视"
   ],
-  "probe_total": 97,
-  "probe_failed": 34,
-  "probe_lowres_real": 1,
+  "probe_total": 110,
+  "probe_failed": 46,
+  "probe_lowres_real": 2,
   "res_distribution": {
-    "1080p": 52,
-    "720p": 8,
+    "1080p": 54,
+    "720p": 6,
     "2160p": 2
   },
   "channels": [
@@ -122,16 +122,6 @@
       "url": "http://101.66.194.188:9901/tsfile/live/0014_1.m3u8?key=txiptv&playlive=0&authid=0"
     },
     {
-      "channel": "CCTV15",
-      "name": "CCTV15",
-      "group": "央视",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 1080,
-      "fallback": false,
-      "url": "http://115.57.90.137:85/tsfile/live/0015_1.m3u8?key=txiptv&playlive=1&authid=0"
-    },
-    {
       "channel": "CCTV16",
       "name": "CCTV16",
       "group": "央视",
@@ -140,16 +130,6 @@
       "declared": 720,
       "fallback": false,
       "url": "http://38.75.136.137:98/gslb/dsdqbv/cctv16hd.m3u8?auth=test20251009"
-    },
-    {
-      "channel": "CCTV17",
-      "name": "CCTV17",
-      "group": "央视",
-      "real": "1920x1080",
-      "codec": "h264",
-      "declared": 1080,
-      "fallback": false,
-      "url": "http://113.90.154.189:9901/tsfile/live/0017_1.m3u8?key=txiptv&playlive=1&authid=0"
     },
     {
       "channel": "CCTV2",
@@ -272,6 +252,16 @@
       "url": "https://english-livetx.cgtn.com/hls/yypdjlctzb_hd.m3u8"
     },
     {
+      "channel": "TVGID=\"河北卫视\"TVGNAME=\"河北卫视\"TVGLOGO=\"HTTPS://GITEE.COM/SUXUANG/LOGO/RAW/MASTER/MYLOGO/河北卫视.PNG\"GROUPTITLE=\"卫视频道\",河北卫视",
+      "name": "河北卫视",
+      "group": "卫视",
+      "real": "1920x1080",
+      "codec": "h264",
+      "declared": 0,
+      "fallback": false,
+      "url": "http://120.76.248.139/live/bfgd/4200000108.m3u8"
+    },
+    {
       "channel": "三沙卫视",
       "name": "三沙卫视",
       "group": "卫视",
@@ -305,7 +295,7 @@
       "channel": "云南卫视",
       "name": "云南卫视",
       "group": "卫视",
-      "real": "1280x720",
+      "real": "1920x1080",
       "codec": "h264",
       "declared": 1080,
       "fallback": false,
@@ -385,7 +375,7 @@
       "channel": "吉林卫视",
       "name": "吉林卫视",
       "group": "卫视",
-      "real": "1280x720",
+      "real": "1920x1080",
       "codec": "h264",
       "declared": 1080,
       "fallback": false,
@@ -469,7 +459,7 @@
       "codec": "h264",
       "declared": 1080,
       "fallback": false,
-      "url": "http://115.57.90.137:85/tsfile/live/0113_1.m3u8?key=txiptv&playlive=1&authid=0"
+      "url": "http://221.7.175.154:8445/tsfile/live/0113_2.m3u8?key=txiptv&playlive=1&authid=0"
     },
     {
       "channel": "延边卫视",
@@ -489,7 +479,7 @@
       "codec": "h264",
       "declared": 1080,
       "fallback": false,
-      "url": "http://115.57.90.137:85/tsfile/live/0110_1.m3u8?key=txiptv&playlive=1&authid=0"
+      "url": "http://218.84.12.186:8001/hls/main/playlist.m3u8?zxinjd;http://218.84.12.186:8001/hls/main/playlist.m3u8zxinjd"
     },
     {
       "channel": "江苏卫视",
@@ -562,6 +552,16 @@
       "url": "http://110.72.84.47:808/hls/1/index.m3u8"
     },
     {
+      "channel": "海峡卫视",
+      "name": "海峡卫视",
+      "group": "卫视",
+      "real": "1920x1080",
+      "codec": "h264",
+      "declared": 0,
+      "fallback": false,
+      "url": "http://r.jdshipin.com/WtYt3"
+    },
+    {
       "channel": "深圳卫视",
       "name": "深圳卫视",
       "group": "卫视",
@@ -569,7 +569,7 @@
       "codec": "h264",
       "declared": 1080,
       "fallback": false,
-      "url": "http://113.90.154.189:9901/tsfile/live/0126_1.m3u8?key=txiptv&playlive=1&authid=0"
+      "url": "http://204.12.221.218:8181/3m1080p/szwshd.m3u8"
     },
     {
       "channel": "湖北卫视",
