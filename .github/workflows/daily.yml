@@ -55,9 +55,6 @@ jobs:
           for i in 1 2 3; do
             if git push; then
               echo "推送成功"
-              # 同步镜像到 main：已发布 app 拉的是 main 分支的 output/（CloudChannelSource /
-              # RadioRankSource），main 须与 master 同一提交；失败只告警，不影响主流程
-              git push origin HEAD:main || echo "::warning::mirror push to main failed"
               exit 0
             fi
             echo "推送被拒，rebase 后重试第 $i 次"
