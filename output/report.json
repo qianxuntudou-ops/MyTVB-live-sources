@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04 10:54 UTC",
+  "generated_at": "2026-12-05 03:17 UTC",
   "source_snapshot": "2026-12-04 05:20:45",
   "channels_kept": 60,
   "skipped_lowres_declared": 48,
@@ -54,11 +54,11 @@
     "黑龙江卫视"
   ],
   "probe_total": 141,
-  "probe_failed": 78,
-  "probe_lowres_real": 3,
+  "probe_failed": 79,
+  "probe_lowres_real": 2,
   "res_distribution": {
-    "1080p": 50,
-    "720p": 8,
+    "1080p": 49,
+    "720p": 9,
     "2160p": 2
   },
   "channels": [
@@ -90,7 +90,7 @@
       "codec": "h264",
       "declared": 1080,
       "fallback": false,
-      "url": "http://118.193.115.2:9901/tsfile/live/0011_1.m3u8?key=txiptv"
+      "url": "http://113.90.154.189:9901/tsfile/live/0011_1.m3u8?key=txiptv&playlive=1&authid=0"
     },
     {
       "channel": "CCTV12",
@@ -100,7 +100,7 @@
       "codec": "h264",
       "declared": 1080,
       "fallback": false,
-      "url": "http://222.223.41.27:8888/hls/12/index.m3u8"
+      "url": "http://101.66.199.139:9901/tsfile/live/0012_1.m3u8?key=txiptv&playlive=0&authid=0"
     },
     {
       "channel": "CCTV13",
@@ -110,7 +110,7 @@
       "codec": "h264",
       "declared": 1080,
       "fallback": false,
-      "url": "http://113.90.154.189:9901/tsfile/live/0013_1.m3u8?key=txiptv&playlive=1&authid=0"
+      "url": "http://221.7.175.154:8445/tsfile/live/1011_1.m3u8?key=txiptv&playlive=1&authid=0"
     },
     {
       "channel": "CCTV14",
@@ -170,7 +170,7 @@
       "codec": "h264",
       "declared": 1080,
       "fallback": false,
-      "url": "http://59.39.89.130:60901/tsfile/live/0003_1.m3u8?key=txiptv&playlive=1&authid=0"
+      "url": "http://112.27.5.218:9901/tsfile/live/faacts/0003_1.m3u8?key=txiptv&playlive=1&authid=0"
     },
     {
       "channel": "CCTV4",
@@ -316,7 +316,7 @@
       "channel": "云南卫视",
       "name": "云南卫视",
       "group": "卫视",
-      "real": "1920x1080",
+      "real": "1280x720",
       "codec": "h264",
       "declared": 1080,
       "fallback": false,
@@ -368,9 +368,9 @@
       "group": "凤凰",
       "real": "1280x720",
       "codec": "h264",
-      "declared": 0,
+      "declared": 720,
       "fallback": false,
-      "url": "http://43.152.224.209/qctv.fengshows.cn/live/0701phk72.flv"
+      "url": "https://epg.pw/stream/5f16dc7fc8aaaed3205516c63e4a8c24bca9dbba1181684244729cf574505b0e.m3u8"
     },
     {
       "channel": "北京卫视",
@@ -390,7 +390,7 @@
       "codec": "h264",
       "declared": 1080,
       "fallback": false,
-      "url": "http://221.7.175.154:8445/tsfile/live/1014_1.m3u8?key=txiptv&playlive=1&authid=0"
+      "url": "http://107.150.60.122/live/jlwshd.m3u8"
     },
     {
       "channel": "四川卫视",
@@ -510,7 +510,7 @@
       "codec": "h264",
       "declared": 1080,
       "fallback": false,
-      "url": "http://175.8.214.163:9002/tsfile/live/0117_1.m3u8?key=txiptv&playlive=1&authid=0"
+      "url": "http://112.123.243.37:50085/tsfile/live/0018_1.m3u8?key=txiptv&playlive=0&authid=0"
     },
     {
       "channel": "河南卫视",
@@ -550,7 +550,7 @@
       "codec": "h264",
       "declared": 1080,
       "fallback": false,
-      "url": "http://110.72.84.44:808/hls/1/index.m3u8"
+      "url": "http://110.72.84.47:808/hls/1/index.m3u8"
     },
     {
       "channel": "深圳卫视",
@@ -570,7 +570,7 @@
       "codec": "h264",
       "declared": 1080,
       "fallback": false,
-      "url": "http://101.66.199.139:9901/tsfile/live/0132_1.m3u8?key=txiptv&playlive=0&authid=0"
+      "url": "http://60.223.94.153:9003/hls/32/index.m3u8"
     },
     {
       "channel": "湖南卫视",
@@ -660,7 +660,7 @@
       "codec": "h264",
       "declared": 1080,
       "fallback": false,
-      "url": "http://101.66.198.250:9901/tsfile/live/0143_1.m3u8?key=txiptv&playlive=0&authid=0"
+      "url": "http://118.122.144.115:8888/newlive/live/hls/38/live.m3u8"
     }
   ]
 }
