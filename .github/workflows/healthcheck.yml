@@ -1,0 +1,64 @@
+name: 六小时源健康快测
+
+# 每 6 小时一次 HTTP 快测（移植 Free-TV/IPTV 机制）：GET 读首块判活并归并进
+# output/health.json；连续 2 次判死的源由每日筛选（verify_and_pick.py）跳过
+# ffprobe 省预算，单次死不剔（防网络抖动误杀）。纯 HTTP，不需要 ffmpeg。
+# 与每日筛选（tv.yml）/电台巡检（radio.yml）完全独立：单独触发、单独重跑。
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: quick-healthcheck
+  cancel-in-progress: false
+
+jobs:
+  healthcheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: 检出
+        uses: actions/checkout@v4
+
+      - name: 安装 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 运行源健康快测
+        run: python scripts/quick_healthcheck.py
+
+      - name: 提交结果
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add output/health.json
+          if git diff --cached --quiet; then
+            echo "health.json 无变化，跳过提交"
+            exit 0
+          fi
+          git commit -m "chore: 源健康快测 $(date -u +%F-%H)Z"
+          # 与每日筛选/手动推送撞车时 rebase 重试（最多 3 次）
+          for i in 1 2 3; do
+            if git push; then
+              echo "推送成功"
+              exit 0
+            fi
+            echo "推送被拒，rebase 后重试第 $i 次"
+            git pull --rebase --autostash || true
+            sleep 3
+          done
+          echo "推送最终失败"
+          exit 1
+
+      - name: 上传快测结果（便于排查）
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: health-report
+          path: output/health.json
+          retention-days: 14

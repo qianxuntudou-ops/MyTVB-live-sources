@@ -1,0 +1,68 @@
+name: 每日电台音质巡检
+
+# 与电视源筛选（tv.yml）完全独立：单独触发、单独重跑、互不相等。
+on:
+  schedule:
+    - cron: '0 22 * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: radio-probe
+  cancel-in-progress: false
+
+jobs:
+  radio-probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: 检出
+        uses: actions/checkout@v4
+
+      - name: 安装 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 安装 ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          ffprobe -version | head -1
+
+      - name: 电台线路音质巡检
+        run: python scripts/probe_radio.py || echo "::warning::radio probe failed"
+
+      - name: 提交结果
+        run: |
+          [ -f output/radio_ranks.json ] || { echo "巡检无产物，跳过提交"; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add output/radio_ranks.json
+          if git diff --cached --quiet; then
+            echo "结果无变化，跳过提交"
+            exit 0
+          fi
+          git commit -m "chore: 每日电台音质巡检 $(date -u +%F)"
+          # 与电视源筛选/手动推送撞车时 rebase 重试（最多 3 次）
+          for i in 1 2 3; do
+            if git push; then
+              echo "推送成功"
+              exit 0
+            fi
+            echo "推送被拒，rebase 后重试第 $i 次"
+            git pull --rebase --autostash || true
+            sleep 3
+          done
+          echo "推送最终失败"
+          exit 1
+
+      - name: 上传报告（便于排查）
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: radio-report
+          path: output/radio_ranks.json
+          retention-days: 14
