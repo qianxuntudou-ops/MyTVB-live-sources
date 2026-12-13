@@ -1,0 +1,42 @@
+name: CCTV 台标识别试验
+
+# issue#197 试验：清单筛选（tv.yml）只验技术指标，验不出「上游把别台标成了
+# CCTV 某台」。手动触发本流程，对 report.json 里 CCTV 编号频道的入选线路
+# 抽帧 OCR 左上角台标，观察能否自动判出错标。
+# 观察模式：只打印结果与上传抽帧图，不写 output/、不提交、不推送。
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  logo-poc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: 检出
+        uses: actions/checkout@v4
+
+      - name: 安装 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 安装 ffmpeg 与 tesseract
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg tesseract-ocr
+          ffmpeg -version | head -1
+          tesseract --version | head -1
+
+      - name: 运行台标识别试验
+        run: python scripts/logo_check.py --report output/report.json --m3u output/channels.m3u8 --vap scripts/verify_and_pick.py --outdir "$RUNNER_TEMP/logo"
+
+      - name: 上传抽帧图（便于人工核对）
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: logo-frames
+          path: ${{ runner.temp }}/logo
+          retention-days: 7
