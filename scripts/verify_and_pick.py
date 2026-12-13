@@ -136,6 +136,18 @@ BLACKLIST_URL_PARTS = (
     # 录播），suxuang/big-mouth-cn/CCSH 三上游对同一地址均标「春晚」。按 bduid 整段拉黑，
     # 该账号下其余转推流一并挡掉
     "stream_bduid_6488563992",
+    # 2026-12-13 抽帧实锤（issue#197 台标识别试验，run 49087366860）：河北台 TVU 发包
+    # 测试信号，画面是「TVU networks」测试卡。cp1 被标成 CCTV13 已拉黑（见上），cp2 被
+    # best-fan 标成 CCTV14 且是当日 CCTV14 唯一线路。同网关同系列，整段拉黑
+    "event.pull.hebtv.com/jishi/",
+    # 2026-12-13 实机确认看不了：该站是带 token 的转推链接，信号中断时推「NO SIGNAL」
+    # 占位画面（1080p 带音频，能过 ffprobe 与带宽考核），曾占用 CCTV16 网络档及
+    # 凤凰香港、央视台球的高清档
+    "epg.pw/stream/",
+    # 2026-12-13 抽帧实锤（同上试验）：best-fan 把它标成 CCTV5[1080][S]，画面台标是
+    # CCTV 5+ 体育赛事（与当日 CCTV5+ 高清档同一场欧洲篮球联赛）。只此一家收录、无交叉
+    # 印证；同网关 CCTV 系列频道号均为 000X，这条却是 1018（凤凰台所在的 10XX 段）
+    "221.7.175.154:8445/tsfile/live/1018_1",
 )
 
 
@@ -861,9 +873,11 @@ def main():
                 it["group"] = "凤凰"
             else:
                 it["group"] = "DROP"
-        # 付费组当前只有凤凰三台，按内容直接叫「凤凰」；将来有别家付费台仍留在「付费」
-        elif it["group"] == "付费" and "凤凰" in it["name"]:
-            it["group"] = "凤凰"
+        # 付费源只收凤凰三台（按内容直接叫「凤凰」）；其余付费台（如金鹰卡通）直接 DROP，
+        # 不输出「付费」分组（2026-12-13 用户要求：只保留凤凰，多余的隐藏；app 端按分组
+        # 原样渲染，留组就会多显示一个 tab）
+        elif it["group"] == "付费":
+            it["group"] = "凤凰" if "凤凰" in it["name"] else "DROP"
 
     # 点播/轮播过滤同时看频道名与上游分组名（如「点播电影」组、「电视剧频道」里的剧集轮播）
     def live_ok(it) -> bool:
