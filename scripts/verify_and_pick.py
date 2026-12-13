@@ -132,6 +132,10 @@ BLACKLIST_URL_PARTS = (
     # 入口，拉黑后 phenix 自动顶上，凤凰台不消失。
     "43.152.224.209/qctv.fengshows.cn/live/0701pcc72.flv",
     "43.152.224.209/qctv.fengshows.cn/live/0701phk72.flv",
+    # 2026-12-13 issue#197：百度云直播 2024 春晚轮播流被 best-fan 错标 CCTV2（画面是 CCTV1
+    # 录播），suxuang/big-mouth-cn/CCSH 三上游对同一地址均标「春晚」。按 bduid 整段拉黑，
+    # 该账号下其余转推流一并挡掉
+    "stream_bduid_6488563992",
 )
 
 
@@ -149,6 +153,33 @@ FORCE_PICKS = {
 
 def is_blacklisted(url: str) -> bool:
     return any(p in url for p in BLACKLIST_URL_PARTS)
+
+
+def find_label_conflicts(labeled):
+    """跨上游标注交叉校验（issue#197）：同一 URL 的归一频道名不唯一 → 判冲突。
+
+    main() 旧逻辑按 URL first-wins 去重：同一 URL 被多个上游收录时只信先出现
+    的那条标注，其余直接丢弃、不做交叉校验。实例（issue#197）：一条百度云春晚
+    轮播流被 best-fan 错标 CCTV2，suxuang/big-mouth-cn/CCSH 三个上游对同一
+    地址均标「春晚」——first-wins 让错标的 CCTV2 照样入选，只能事后黑名单
+    打地鼠。改为聚合该 URL 的全部收录条目（跨上游与同上游重复都算），有效
+    归一名去重后 ≥2 个即判冲突，该 URL 整体不入选。空/NULL/NONE 是上游的
+    占位写法（无信息量），不参与一致性判定，避免「有标注 vs 占位」被误判成
+    冲突。
+
+    入参 labeled: [(上游文件名, item), ...]；返回 dict: url ->
+    [{"src": 上游文件名, "raw": 原始标注, "channel": 归一名}, ...]，按入参
+    出现顺序排列，每个 URL 的 labels 最多保留前 6 个，只含冲突的 URL。
+    """
+    by_url = {}
+    for src, it in labeled:
+        ch = (it.get("channel") or "").strip()
+        if ch in ("", "NULL", "NONE"):
+            continue
+        by_url.setdefault(it["url"], []).append(
+            {"src": src, "raw": it["raw"], "channel": ch})
+    return {url: labels[:6] for url, labels in by_url.items()
+            if len({lb["channel"] for lb in labels}) >= 2}
 
 
 def is_live_channel(name: str) -> bool:
@@ -658,7 +689,8 @@ def pick_lines(channel: str, candidates: list, stats: dict, cache: "ProbeCache")
 
 # ---------- 输出 ----------
 
-def write_outputs(picked: list, lowres_names: list, stats: dict, source_date: str):
+def write_outputs(picked: list, lowres_names: list, stats: dict, source_date: str,
+                  cross_check: dict):
     os.makedirs(OUT_DIR, exist_ok=True)
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     lines = [
@@ -721,6 +753,10 @@ def write_outputs(picked: list, lowres_names: list, stats: dict, source_date: st
         "probe_lowres_real": stats["probe_lowres"],
         "probe_slow_bandwidth": stats["probe_slow"],
         "health_skipped_probe": stats.get("health_skipped", 0),
+        # 标注交叉校验（issue#197）：multi_source=被 ≥2 个上游收录的去重 URL 数；
+        # conflict_dropped=因标注矛盾剔除的条数；conflicts=冲突明细（含 FORCE_PICKS
+        # 豁免项，便于人工核对豁免是否盖住了真冲突）
+        "cross_check": cross_check,
         "res_distribution": {},
         "channels": [
             {"channel": it["channel"], "name": it["name"], "group": it["group"],
@@ -759,6 +795,7 @@ def main():
               % (len(skip_urls), HEALTH_SKIP_DEAD))
 
     all_items = []
+    labeled = []  # (上游文件名, item)：标注交叉校验的输入（见 find_label_conflicts）
     source_date = "?"
     for url, group, fmt in SOURCES:
         try:
@@ -775,6 +812,7 @@ def main():
                   else parse_plain_m3u8(text, group))
         print("解析 %s(%s): %d 条" % (url.rsplit("/", 1)[-1], fmt, len(parsed)))
         all_items.extend(parsed)
+        labeled.extend((url.rsplit("/", 1)[-1], it) for it in parsed)
 
     # 按 URL 去重（多上游交叉收录很常见）
     seen_urls = set()
@@ -791,6 +829,24 @@ def main():
     uniq = [it for it in uniq if not is_blacklisted(it["url"])]
     if before_bl != len(uniq):
         print("人工拉黑: 剔除 %d 条" % (before_bl - len(uniq)))
+
+    # 标注交叉校验（issue#197，见 find_label_conflicts）：同一 URL 的多上游
+    # 标注互相矛盾 → 视为上游错标，整体不入选，不再「先到先得、错标也照收」。
+    # FORCE_PICKS 人工兜底入口豁免：黑名单/快测剔除均给人工背书让路
+    # （build_skip_set 的 force_urls），交叉校验同口径，规则保持对偶。
+    force_urls = {u for u, _ in FORCE_PICKS.values()}
+    conflicts = find_label_conflicts(labeled)
+    before_cc = len(uniq)
+    uniq = [it for it in uniq
+            if it["url"] not in conflicts or it["url"] in force_urls]
+    conflict_dropped = before_cc - len(uniq)
+    if conflict_dropped:
+        print("标注冲突: 剔除 %d 条" % conflict_dropped)
+    # report 诊断口径：multi_source 看 URL 跨上游收录重叠规模（按不同上游文件数计）
+    srcs_by_url = {}
+    for src, it in labeled:
+        srcs_by_url.setdefault(it["url"], set()).add(src)
+    multi_source = sum(1 for s in srcs_by_url.values() if len(s) >= 2)
 
     # 无标注上游分组名很杂（APTV专享/港澳代理…），按频道名重新归类。
     # 只收央视/卫视/凤凰：地方台（综合/新闻/影视…）与外台/轮播一律 DROP，不进候选。
@@ -880,7 +936,13 @@ def main():
             "measured_kbps": 0, "line": "hd",
         })
 
-    report = write_outputs(picked, lowres_names, stats, source_date)
+    # 冲突明细按 item["url"] 的出现顺序稳定排列（conflicts 即按 labeled 顺序构建）
+    cross_check = {
+        "multi_source": multi_source,
+        "conflict_dropped": conflict_dropped,
+        "conflicts": [{"url": u, "labels": labels} for u, labels in conflicts.items()],
+    }
+    report = write_outputs(picked, lowres_names, stats, source_date, cross_check)
     print("\n完成 %.0fs: 频道 %d/%d 有可用源(条目 %d, 双线路 %d), 探测 %d 次(缓存命中 %d; 失败 %d, 低清 %d, 带宽慢 %d, 无音频 %d)"
           % (time.time() - t0, report["channels_kept"], len(by_channel),
              len(picked), report["line_stats"]["dual_line"],
