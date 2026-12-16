@@ -1,0 +1,3 @@
+# 本地审计截图档案(~50MB,仅人工核对台标用;结论在 output/audit_result.json)
+output/audit/
+*.bak-*

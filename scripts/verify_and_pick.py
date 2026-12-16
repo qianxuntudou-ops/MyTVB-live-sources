@@ -152,6 +152,21 @@ BLACKLIST_URL_PARTS = (
     # 「提示(E1102-4) 节目无法正常播放!」错误页（无台标，能过探测）。与上面 1018_1 同网关；
     # 同网关的 0113_1（CCTV5）看帧正确，故精确到频道号、不整段拉黑
     "221.7.175.154:8445/tsfile/live/1003_1",
+    # 2026-12-16 本地全量重测抽帧实锤：上游标「新疆卫视」，画面左上台标「CCTV 1 综合」
+    # 播《今日说法》（右上 cctv.com 水印）。同网关 1018_1/1003_1 已各自拉黑（见上），
+    # 同样精确到频道号
+    "120.198.86.186:9901/tsfile/live/1090_1",
+    # 2026-12-16 本地全量重测抽帧实锤：上游标「黑龙江卫视」，画面是 ABN 境外电视台
+    # （s1.abntelevision.com 域名即其 CDN，右上 ABN 台标+外语宗教节目），与黑龙江卫视无关
+    "abntelevision.com",
+    # 2026-12-16 本地全量重测两轮截帧复现：画面纯色（单帧 JPEG 仅 4.4KB）+ volumedetect
+    # 实测 mean_volume -91dB（数字静音），非真实节目信号
+    "221.7.175.154:8445/tsfile/live/1017_1",
+    # 2026-12-16 本地全量重测抽帧实锤：上游标「宁夏卫视」，画面全程无宁夏卫视台标
+    # （省级卫视必须带台标）+ 右下「华数」水印播法国恐怖片《降灵日历》（未过审影片
+    # 不可能上省级卫视）——华数电影轮播源错标。与同网关已拉黑的 1090_1（CCTV1 错标
+    # 新疆卫视）同一家运营商源，同样精确到频道号
+    "120.198.86.186:9901/tsfile/live/1088_1",
 )
 
 
@@ -407,6 +422,9 @@ def probe(url: str, ua: str = None):
         return None
     cmd = [
         "ffprobe", "-v", "error",
+        # -icy 0：ffmpeg/ffprobe 默认发 Icy-MetaData:1 头，部分源服务器（如凤凰
+        # phenix 入口）对该头直接 403，curl 同 UA 却 302——探测误杀，必须禁用。
+        "-icy", "0",
         "-user_agent", ua or HTTP_UA,
         "-rw_timeout", str(PROBE_TIMEOUT * 1_000_000),
         "-show_entries", "stream=codec_type,codec_name,width,height,bit_rate,sample_rate,channels",
@@ -447,6 +465,8 @@ def measure_kbps(url: str, ua: str = None) -> int:
     """
     cmd = [
         "ffmpeg", "-v", "error",
+        # 同 probe()：禁用 Icy-MetaData 头，避免对 icy 头 403 的源带宽实测拉不到流
+        "-icy", "0",
         "-user_agent", ua or HTTP_UA,
         "-rw_timeout", str(PROBE_TIMEOUT * 1_000_000),
         "-i", url,
