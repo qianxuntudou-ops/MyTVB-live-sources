@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-17 12:13 UTC",
+  "generated_at": "2026-12-17 21:42 UTC",
   "results": {
     "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-1-HQ/G_CCTV-1-HQ.m3u8": {
-      "alive": true,
-      "consecutive_dead": 0,
+      "alive": false,
+      "consecutive_dead": 1,
       "last_alive_at": "2026-12-17"
     },
     "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-2-HQ/G_CCTV-2-HQ.m3u8": {
@@ -82,8 +82,8 @@
       "last_alive_at": "2026-12-16"
     },
     "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-13-HQ/G_CCTV-13-HQ.m3u8": {
-      "alive": true,
-      "consecutive_dead": 0,
+      "alive": false,
+      "consecutive_dead": 1,
       "last_alive_at": "2026-12-17"
     },
     "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-14-HQ/G_CCTV-14-HQ.m3u8": {
@@ -92,8 +92,8 @@
       "last_alive_at": "2026-12-16"
     },
     "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-15-HQ/G_CCTV-15-HQ.m3u8": {
-      "alive": true,
-      "consecutive_dead": 0,
+      "alive": false,
+      "consecutive_dead": 1,
       "last_alive_at": "2026-12-17"
     },
     "http://122.136.195.178:8085/hls/16/index.m3u8": {
@@ -322,8 +322,8 @@
       "last_alive_at": "2026-12-16"
     },
     "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_SHANXI-HQ/G_SHANXI-HQ.m3u8": {
-      "alive": true,
-      "consecutive_dead": 0,
+      "alive": false,
+      "consecutive_dead": 1,
       "last_alive_at": "2026-12-17"
     },
     "http://192.151.150.154/live/snnl.m3u8": {
@@ -397,8 +397,8 @@
       "last_alive_at": "2026-12-17"
     },
     "http://101.35.240.114:88/phenix.php?id=fhzw": {
-      "alive": true,
-      "consecutive_dead": 0,
+      "alive": false,
+      "consecutive_dead": 1,
       "last_alive_at": "2026-12-17"
     },
     "http://221.7.175.154:8445/tsfile/live/1021_1.m3u8?key=txiptv&playlive=1&authid=0": {
@@ -487,8 +487,8 @@
       "last_alive_at": "2026-12-17"
     },
     "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_TIANJIN-HQ/G_TIANJIN-HQ.m3u8": {
-      "alive": true,
-      "consecutive_dead": 0,
+      "alive": false,
+      "consecutive_dead": 1,
       "last_alive_at": "2026-12-17"
     },
     "http://222.223.41.27:8888/hls/16/index.m3u8": {
@@ -577,8 +577,8 @@
       "last_alive_at": "2026-12-17"
     },
     "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_SHANDONG-HQ/G_SHANDONG-HQ.m3u8": {
-      "alive": true,
-      "consecutive_dead": 0,
+      "alive": false,
+      "consecutive_dead": 1,
       "last_alive_at": "2026-12-17"
     },
     "http://45.192.97.170:8880/play/265890.m3u8": {
