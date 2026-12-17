@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17 04:15 UTC",
+  "generated_at": "2026-12-17 12:13 UTC",
   "results": {
     "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-1-HQ/G_CCTV-1-HQ.m3u8": {
       "alive": true,
@@ -407,9 +407,9 @@
       "last_alive_at": "2026-12-17"
     },
     "http://101.35.240.114:88/phenix.php?id=fhhk": {
-      "alive": false,
-      "consecutive_dead": 1,
-      "last_alive_at": "2026-12-16"
+      "alive": true,
+      "consecutive_dead": 0,
+      "last_alive_at": "2026-12-17"
     },
     "http://45.192.97.170:8880/play/265869.m3u8": {
       "alive": true,
