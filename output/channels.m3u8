@@ -1,52 +1,58 @@
 #EXTM3U
-# 每频道最多两条线路(hd 全量择优 + net 域名备线, x-line 标注; HEVC 主源另有 [FB] H264 回退) | 生成: 2026-12-17 02:44 UTC | 上游快照: 2026-12-17 05:10:57
+# 每频道最多两条线路(hd 全量择优 + net 域名备线, x-line 标注; HEVC 主源另有 [FB] H264 回退) | 生成: 2026-12-18 01:28 UTC | 上游快照: 2026-12-18 05:06:00
 # 筛选: 标注<720 不探测; ffprobe 实测真实分辨率+音频考核(无音频淘汰); ffmpeg 实拉验持续带宽(issue#193); 同频道择优
 #EXTINF:-1 tvg-name="CCTV1[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/CCTV1.png" x-line="hd" group-title="央视",CCTV1
-http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-1-HQ/G_CCTV-1-HQ.m3u8
+http://112.123.243.37:50085/tsfile/live/0001_1.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1 tvg-name="CCTV2[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/CCTV2.png" x-line="hd" group-title="央视",CCTV2
+http://112.123.243.37:50085/tsfile/live/0002_1.m3u8?key=txiptv&playlive=0&authid=0
+#EXTINF:-1 tvg-name="CCTV2[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/CCTV2.png" x-line="net" group-title="央视",CCTV2
 http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-2-HQ/G_CCTV-2-HQ.m3u8
 #EXTINF:-1 tvg-name="CCTV3[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/CCTV3.png" x-line="hd" group-title="央视",CCTV3
-http://45.192.97.170:8880/play/265869.m3u8
+http://59.39.89.130:60901/tsfile/live/0003_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 tvg-name="CCTV3[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/CCTV3.png" x-line="net" group-title="央视",CCTV3
 http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-3-HQ/G_CCTV-3-HQ.m3u8
 #EXTINF:-1 tvg-name="CCTV4[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/CCTV4K.png" x-line="hd" group-title="央视",CCTV4
-http://45.192.97.170:8880/play/265870.m3u8
-#EXTINF:-1 tvg-name="CCTV4[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/CCTV4K.png" x-line="net" group-title="央视",CCTV4
-http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-4-HQ/G_CCTV-4-HQ.m3u8
+http://59.39.89.130:60901/tsfile/live/0004_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 tvg-name="CCTV5[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/CCTV5.png" x-line="hd" group-title="央视",CCTV5
-http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-5-HQ/G_CCTV-5-HQ.m3u8
+http://112.123.243.37:50085/tsfile/live/0005_1.m3u8?key=txiptv&playlive=0&authid=0
+#EXTINF:-1 tvg-name="CCTV5[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/CCTV5.png" x-line="net" group-title="央视",CCTV5
+http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-5PLUS/G_CCTV-5PLUS.m3u8
 #EXTINF:-1 tvg-name="CCTV5+[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/CCTV5+.png" x-line="hd" group-title="央视",CCTV5+
 http://59.39.89.130:60901/tsfile/live/0016_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 tvg-name="CCTV6[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/CCTV6.png" x-line="hd" group-title="央视",CCTV6
-http://113.26.251.182:8009/hls/6/index.m3u8
+http://45.192.97.170:8880/play/265872.m3u8
 #EXTINF:-1 tvg-name="CCTV6[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/CCTV6.png" x-line="net" group-title="央视",CCTV6
 http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-6-HQ/G_CCTV-6-HQ.m3u8
 #EXTINF:-1 tvg-name="CCTV7[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/CCTV7.png" x-line="hd" group-title="央视",CCTV7
+http://112.123.243.37:50085/tsfile/live/0008_1.m3u8?key=txiptv&playlive=0&authid=0
+#EXTINF:-1 tvg-name="CCTV7[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/CCTV7.png" x-line="net" group-title="央视",CCTV7
 http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-7-HQ/G_CCTV-7-HQ.m3u8
 #EXTINF:-1 tvg-name="CCTV8[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/CCTV8.png" x-line="hd" group-title="央视",CCTV8
+http://192.151.150.154/live/cctv8k.m3u8
+#EXTINF:-1 tvg-name="CCTV8[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/CCTV8.png" x-line="net" group-title="央视",CCTV8
 http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-8-HQ/G_CCTV-8-HQ.m3u8
-#EXTINF:-1 tvg-name="CCTV9[720][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/CCTV9.png" x-line="hd" group-title="央视",CCTV9
-http://173.208.234.146/live/cctv9.m3u8
+#EXTINF:-1 tvg-name="CCTV9[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/CCTV9.png" x-line="hd" group-title="央视",CCTV9
+http://112.123.243.37:50085/tsfile/live/0010_1.m3u8?key=txiptv&playlive=0&authid=0
+#EXTINF:-1 tvg-name="CCTV9[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/CCTV9.png" x-line="net" group-title="央视",CCTV9
+http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-9-HQ/G_CCTV-9-HQ.m3u8
 #EXTINF:-1 tvg-name="CCTV10[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/CCTV10.png" x-line="hd" group-title="央视",CCTV10
-http://183.223.157.123:85/tsfile/live/0010_1.m3u8?key=txiptv
+http://112.123.243.37:50085/tsfile/live/0011_1.m3u8?key=txiptv&playlive=0&authid=0
+#EXTINF:-1 tvg-name="CCTV10[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/CCTV10.png" x-line="net" group-title="央视",CCTV10
+http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-10-HQ/G_CCTV-10-HQ.m3u8
 #EXTINF:-1 tvg-name="CCTV11[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/CCTV11.png" x-line="hd" group-title="央视",CCTV11
-http://183.129.255.66:8480/hls/12/index.m3u8
-#EXTINF:-1 tvg-name="CCTV11[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/CCTV11.png" x-line="net" group-title="央视",CCTV11
-http://sagrad.org:8181/3m1080p/cctv11.m3u8
+http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-11-HQ/G_CCTV-11-HQ.m3u8
 #EXTINF:-1 tvg-name="CCTV12[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/CCTV12.png" x-line="hd" group-title="央视",CCTV12
-http://192.151.150.154/live/cctv12hd.m3u8
+http://112.123.243.37:50085/tsfile/live/0013_1.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1 tvg-name="CCTV13[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/CCTV13.png" x-line="hd" group-title="央视",CCTV13
+http://112.123.243.37:50085/tsfile/live/0014_1.m3u8?key=txiptv&playlive=0&authid=0
+#EXTINF:-1 tvg-name="CCTV13[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/CCTV13.png" x-line="net" group-title="央视",CCTV13
 http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-13-HQ/G_CCTV-13-HQ.m3u8
 #EXTINF:-1 tvg-name="CCTV14[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/CCTV14.png" x-line="hd" group-title="央视",CCTV14
-http://45.192.97.170:8880/play/98093.m3u8
+http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-14-HQ/G_CCTV-14-HQ.m3u8
 #EXTINF:-1 tvg-name="CCTV15[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/CCTV15.png" x-line="hd" group-title="央视",CCTV15
-http://222.89.19.39:808/hls/15/index.m3u8
-#EXTINF:-1 tvg-name="CCTV15[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/CCTV15.png" x-line="net" group-title="央视",CCTV15
 http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-15-HQ/G_CCTV-15-HQ.m3u8
-#EXTINF:-1 tvg-name="CCTV16[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/CCTV16.png" x-line="hd" group-title="央视",CCTV16
-http://122.136.195.178:8085/hls/16/index.m3u8
-#EXTINF:-1 tvg-name="CCTV17[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/CCTV17.png" x-line="hd" group-title="央视",CCTV17
-http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-17-HQ/G_CCTV-17-HQ.m3u8
+#EXTINF:-1 tvg-name="CCTV16[720][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/CCTV16.png" x-line="hd" group-title="央视",CCTV16
+http://173.208.234.146/live/cctv16.m3u8
 #EXTINF:-1 tvg-name="CGTN[720][H264]" tvg-logo="https://live.fanmingming.cn/tv/CGTN.png" x-line="hd" group-title="央视",CGTN
 http://english-livetx.cgtn.com/hls/yypdyyctzb_hd.m3u8
 #EXTINF:-1 tvg-name="CGTN Documentary[1080][H264]" x-line="hd" group-title="央视",CGTN Documentary
@@ -58,17 +64,17 @@ https://0472.org/hls/cgtnx.m3u8
 #EXTINF:-1 tvg-name="CGTN阿语[1080][H264]" tvg-logo="https://tb.zbds.top/logo/CGTN阿语.png" x-line="hd" group-title="央视",CGTN阿语
 https://0472.org/hls/cgtna.m3u8
 #EXTINF:-1 tvg-name="央视台球[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/央视台球.png" x-line="hd" group-title="央视",央视台球
-http://198.204.228.26/live/ystq.m3u8
+http://192.151.150.154/live/ystq.m3u8
 #EXTINF:-1 tvg-name="央视文化精品[1080][H264]" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E5%A4%AE%E8%A7%86%E6%96%87%E5%8C%96%E7%B2%BE%E5%93%81.png" x-line="hd" group-title="央视",央视文化精品
-http://192.151.150.154/live/ysjp.m3u8
+http://198.204.228.26/live/ysjp.m3u8
 #EXTINF:-1 tvg-name="北京卫视[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/北京卫视4K.png" x-line="hd" group-title="卫视",北京卫视
-http://222.223.41.27:8888/hls/31/index.m3u8
-#EXTINF:-1 tvg-name="北京卫视[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/北京卫视4K.png" x-line="net" group-title="卫视",北京卫视
+http://112.123.243.37:50085/tsfile/live/0127_1.m3u8?key=txiptv&playlive=0&authid=0
+#EXTINF:-1 tvg-name="北京卫视[720][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/北京卫视4K.png" x-line="net" group-title="卫视",北京卫视
 http://sagrad.org:8181/3m1080p/bjws.m3u8
 #EXTINF:-1 tvg-name="天津卫视[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/天津卫视.png" x-line="hd" group-title="卫视",天津卫视
 http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_TIANJIN-HQ/G_TIANJIN-HQ.m3u8
 #EXTINF:-1 tvg-name="河北卫视[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/河北卫视.png" x-line="hd" group-title="卫视",河北卫视
-http://222.223.41.27:8888/hls/16/index.m3u8
+http://112.123.243.37:50085/tsfile/live/0018_1.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1 tvg-name="河北卫视[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/河北卫视.png" x-line="net" group-title="卫视",河北卫视
 http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_HEBEI-HQ/G_HEBEI-HQ.m3u8
 #EXTINF:-1 tvg-name="山西卫视[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/山西卫视.png" x-line="hd" group-title="卫视",山西卫视
@@ -76,111 +82,119 @@ http://222.89.19.39:808/hls/56/index.m3u8
 #EXTINF:-1 tvg-name="山西卫视[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/山西卫视.png" x-line="net" group-title="卫视",山西卫视
 http://sagrad.org:8181/3m1080p/sxws.m3u8
 #EXTINF:-1 tvg-name="内蒙古卫视[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/内蒙古卫视.png" x-line="hd" group-title="卫视",内蒙古卫视
-http://8.138.7.223/so/tool/live/20261205082241_00013.m3u8
+http://198.204.228.26/live/nmgws.m3u8
 #EXTINF:-1 tvg-name="辽宁卫视[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/辽宁卫视.png" x-line="hd" group-title="卫视",辽宁卫视
-http://59.39.89.130:60901/tsfile/live/0125_13.m3u8?key=txiptv&playlive=1&authid=0
+http://45.192.97.170:8880/play/1571.m3u8
 #EXTINF:-1 tvg-name="辽宁卫视[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/辽宁卫视.png" x-line="net" group-title="卫视",辽宁卫视
-http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_LIAONING-HQ/G_LIAONING-HQ.m3u8
+http://sagrad.org:8181/3m1080p/lnws.m3u8
 #EXTINF:-1 tvg-name="吉林卫视[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/吉林卫视.png" x-line="hd" group-title="卫视",吉林卫视
-http://59.39.89.130:60901/tsfile/live/0125_19.m3u8?key=txiptv&playlive=1&authid=0
+http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_JILIN-HQ/G_JILIN-HQ.m3u8
 #EXTINF:-1 tvg-name="延边卫视[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/延边卫视.png" x-line="hd" group-title="卫视",延边卫视
-https://srs.iyb983.cn:443/video/CYS/index.m3u8
-#EXTINF:-1 tvg-name="东方卫视[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/东方卫视4K.png" x-line="hd" group-title="卫视",东方卫视
-http://45.192.97.170:8880/play/265903.m3u8
-#EXTINF:-1 tvg-name="东方卫视[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/东方卫视4K.png" x-line="net" group-title="卫视",东方卫视
-http://sagrad.org:8181/3m1080p/dfwshd.m3u8
+http://srs.iyb983.cn/video/CYS/index.m3u8
+#EXTINF:-1 tvg-name="黑龙江卫视[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/黑龙江卫视.png" x-line="hd" group-title="卫视",黑龙江卫视
+http://112.123.243.37:50085/tsfile/live/0142_1.m3u8?key=txiptv&playlive=0&authid=0
+#EXTINF:-1 tvg-name="黑龙江卫视[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/黑龙江卫视.png" x-line="net" group-title="卫视",黑龙江卫视
+http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_HEILONGJIANG-HQ/G_HEILONGJIANG-HQ.m3u8
+#EXTINF:-1 tvg-name="东方卫视[1080][HEVC]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/东方卫视4K.png" x-line="hd" group-title="卫视",东方卫视
+http://222.90.21.30:9901/hls/20/index.m3u8
+#EXTINF:-1 tvg-name="东方卫视[1080][H264][FB]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/东方卫视4K.png" x-line="hd" group-title="卫视",东方卫视
+http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_DONGFANG-HQ/G_DONGFANG-HQ.m3u8
 #EXTINF:-1 tvg-name="江苏卫视[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/江苏卫视4K.png" x-line="hd" group-title="卫视",江苏卫视
-http://219.147.245.238:25480/newlive/live/hls/101/live.m3u8
-#EXTINF:-1 tvg-name="江苏卫视[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/江苏卫视4K.png" x-line="net" group-title="卫视",江苏卫视
-http://sagrad.org:8181/3m1080p/jswshd.m3u8
-#EXTINF:-1 tvg-name="浙江卫视[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/浙江卫视4K.png" x-line="hd" group-title="卫视",浙江卫视
-http://ali-xwl.cztv.com/live/channel011080Plxw.m3u8
+http://114.241.110.52:85/tsfile/live/32/1032_1.m3u8?key=txiptv
+#EXTINF:-1 tvg-name="江苏卫视[720][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/江苏卫视4K.png" x-line="net" group-title="卫视",江苏卫视
+https://stream2.jlntv.cn/sytv/sd/live.m3u8
+#EXTINF:-1 tvg-name="浙江卫视[720][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/浙江卫视4K.png" x-line="hd" group-title="卫视",浙江卫视
+http://107.150.60.122/live/zjwshd.m3u8
+#EXTINF:-1 tvg-name="浙江卫视[720][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/浙江卫视4K.png" x-line="net" group-title="卫视",浙江卫视
+http://ali-xwl.cztv.com/live/channel01720Plxw.m3u8
 #EXTINF:-1 tvg-name="浙江卫视4K[2160][HEVC]" x-line="hd" group-title="卫视",浙江卫视4K
 http://ali-xwl.cztv.com/live/channel4k2160p.m3u8
-#EXTINF:-1 tvg-name="安徽卫视[720][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/安徽卫视.png" x-line="hd" group-title="卫视",安徽卫视
-http://116.77.33.98:44330/tsfile/live/0130_1.m3u8?key=txiptv&playlive=0&authid=0
+#EXTINF:-1 tvg-name="安徽卫视[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/安徽卫视.png" x-line="hd" group-title="卫视",安徽卫视
+http://114.241.110.52:85/tsfile/live/29/1029_1.m3u8?key=txiptv
 #EXTINF:-1 tvg-name="安徽卫视[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/安徽卫视.png" x-line="net" group-title="卫视",安徽卫视
-http://sagrad.org:8181/3m1080p/ahws.m3u8
+http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_ANHUI-HQ/G_ANHUI-HQ.m3u8
 #EXTINF:-1 tvg-name="东南卫视[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/东南卫视.png" x-line="hd" group-title="卫视",东南卫视
-http://198.204.228.26/live/dnwshd.m3u8
-#EXTINF:-1 tvg-name="东南卫视[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/东南卫视.png" x-line="net" group-title="卫视",东南卫视
-http://sagrad.org:8181/3m1080p/dnws.m3u8
-#EXTINF:-1 tvg-name="海峡卫视[720][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/海峡卫视.png" x-line="hd" group-title="卫视",海峡卫视
-http://107.150.60.122/live/hxws.m3u8
-#EXTINF:-1 tvg-name="江西卫视[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/江西卫视.png" x-line="hd" group-title="卫视",江西卫视
-http://222.89.19.39:808/hls/43/index.m3u8
-#EXTINF:-1 tvg-name="江西卫视[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/江西卫视.png" x-line="net" group-title="卫视",江西卫视
-http://sagrad.org:8181/3m1080p/jxws.m3u8
-#EXTINF:-1 tvg-name="山东卫视[1080][HEVC]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/山东卫视4K.png" x-line="hd" group-title="卫视",山东卫视
-http://222.90.21.30:9901/hls/26/index.m3u8
-#EXTINF:-1 tvg-name="山东卫视[1080][H264][FB]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/山东卫视4K.png" x-line="hd" group-title="卫视",山东卫视
-http://112.123.243.37:50085/tsfile/live/0122_1.m3u8?key=txiptv&playlive=0&authid=0
-#EXTINF:-1 tvg-name="山东卫视[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/山东卫视4K.png" x-line="net" group-title="卫视",山东卫视
+http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_DONGNAN-HQ/G_DONGNAN-HQ.m3u8
+#EXTINF:-1 tvg-name="海峡卫视[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/海峡卫视.png" x-line="hd" group-title="卫视",海峡卫视
+http://198.204.228.26/live/hxws.m3u8
+#EXTINF:-1 tvg-name="江西卫视[720][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/江西卫视.png" x-line="hd" group-title="卫视",江西卫视
+http://173.208.212.130:8181/1080p/jxwshd.m3u8
+#EXTINF:-1 tvg-name="山东卫视[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/山东卫视4K.png" x-line="hd" group-title="卫视",山东卫视
 http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_SHANDONG-HQ/G_SHANDONG-HQ.m3u8
 #EXTINF:-1 tvg-name="河南卫视[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/河南卫视.png" x-line="hd" group-title="卫视",河南卫视
 http://45.192.97.170:8880/play/265890.m3u8
+#EXTINF:-1 tvg-name="河南卫视[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/河南卫视.png" x-line="net" group-title="卫视",河南卫视
+http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_HENAN-HQ/G_HENAN-HQ.m3u8
 #EXTINF:-1 tvg-name="湖北卫视[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/湖北卫视.png" x-line="hd" group-title="卫视",湖北卫视
-http://59.39.89.130:60901/tsfile/live/0125_12.m3u8?key=txiptv&playlive=1&authid=0
+http://112.123.243.37:50085/tsfile/live/1001_1.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1 tvg-name="湖北卫视[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/湖北卫视.png" x-line="net" group-title="卫视",湖北卫视
-http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_HUBEI-HQ/G_HUBEI-HQ.m3u8
+http://sagrad.org:8181/3m1080p/hbws.m3u8
 #EXTINF:-1 tvg-name="湖南卫视[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/湖南卫视4K.png" x-line="hd" group-title="卫视",湖南卫视
-http://59.39.89.130:60901/tsfile/live/0125_2.m3u8?key=txiptv&playlive=1&authid=0
+http://112.123.243.37:50085/tsfile/live/1002_1.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1 tvg-name="湖南卫视[720][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/湖南卫视4K.png" x-line="net" group-title="卫视",湖南卫视
 https://txmov2.a.kwimgs.com/bs3/video-hls/5199687338554291078_hlsb.m3u8
 #EXTINF:-1 tvg-name="广东卫视[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/广东卫视4K.png" x-line="hd" group-title="卫视",广东卫视
-http://59.39.89.130:60901/tsfile/live/0125_1.m3u8?key=txiptv&playlive=1&authid=0
+http://222.90.21.30:9901/hls/22/index.m3u8
 #EXTINF:-1 tvg-name="广东卫视[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/广东卫视4K.png" x-line="net" group-title="卫视",广东卫视
-http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_GUANGDONG-HQ/G_GUANGDONG-HQ.m3u8
+http://sagrad.org:8181/3m1080p/gdws.m3u8
 #EXTINF:-1 tvg-name="深圳卫视[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/深圳卫视4K.png" x-line="hd" group-title="卫视",深圳卫视
 http://45.192.97.170:8880/play/265907.m3u8
 #EXTINF:-1 tvg-name="深圳卫视[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/深圳卫视4K.png" x-line="net" group-title="卫视",深圳卫视
 http://yncbn.ks-cdn.gitv.tv/gitv_live/G_SHENZHEN-HQ/G_SHENZHEN-HQ.m3u8
+#EXTINF:-1 tvg-name="广西卫视[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/广西卫视.png" x-line="hd" group-title="卫视",广西卫视
+http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_GUANGXI-HQ/G_GUANGXI-HQ.m3u8
 #EXTINF:-1 tvg-name="海南卫视[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/海南卫视.png" x-line="hd" group-title="卫视",海南卫视
-http://45.192.97.170:8880/play/265889.m3u8
+http://222.89.19.39:808/hls/57/index.m3u8
 #EXTINF:-1 tvg-name="海南卫视[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/海南卫视.png" x-line="net" group-title="卫视",海南卫视
 http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_HAINAN-HQ/G_HAINAN-HQ.m3u8
 #EXTINF:-1 tvg-name="重庆卫视[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/重庆卫视.png" x-line="hd" group-title="卫视",重庆卫视
-http://59.39.89.130:60901/tsfile/live/0125_24.m3u8?key=txiptv&playlive=1&authid=0
+http://45.192.97.170:8880/play/265885.m3u8
 #EXTINF:-1 tvg-name="重庆卫视[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/重庆卫视.png" x-line="net" group-title="卫视",重庆卫视
 http://sagrad.org:8181/3m1080p/cqws.m3u8
 #EXTINF:-1 tvg-name="四川卫视[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/四川卫视4K.png" x-line="hd" group-title="卫视",四川卫视
 http://59.39.89.130:60901/tsfile/live/0125_16.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 tvg-name="四川卫视[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/四川卫视4K.png" x-line="net" group-title="卫视",四川卫视
-http://sagrad.org:8181/3m1080p/scwshd.m3u8
+http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_SICHUAN-HQ/G_SICHUAN-HQ.m3u8
 #EXTINF:-1 tvg-name="贵州卫视[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/贵州卫视.png" x-line="hd" group-title="卫视",贵州卫视
-http://59.39.89.130:60901/tsfile/live/0125_15.m3u8?key=txiptv&playlive=1&authid=0
+http://112.123.243.37:50085/tsfile/live/0130_2.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1 tvg-name="贵州卫视[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/贵州卫视.png" x-line="net" group-title="卫视",贵州卫视
 http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_GUIZHOU-HQ/G_GUIZHOU-HQ.m3u8
 #EXTINF:-1 tvg-name="云南卫视[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/云南卫视.png" x-line="hd" group-title="卫视",云南卫视
 http://59.39.89.130:60901/tsfile/live/0125_18.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 tvg-name="云南卫视[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/云南卫视.png" x-line="net" group-title="卫视",云南卫视
-http://sagrad.org:8181/3m1080p/ynws.m3u8
+http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_YUNNAN-HQ/G_YUNNAN-HQ.m3u8
 #EXTINF:-1 tvg-name="西藏卫视[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/西藏卫视.png" x-line="hd" group-title="卫视",西藏卫视
 http://59.39.89.130:60901/tsfile/live/0125_3.m3u8?key=txiptv&playlive=1&authid=0
+#EXTINF:-1 tvg-name="西藏卫视[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/西藏卫视.png" x-line="net" group-title="卫视",西藏卫视
+https://live.vtibet.cn/live/ZYWS20261016.stream.m3u8
 #EXTINF:-1 tvg-name="陕西卫视[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/陕西卫视.png" x-line="hd" group-title="卫视",陕西卫视
 http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_SHANXI-HQ/G_SHANXI-HQ.m3u8
-#EXTINF:-1 tvg-name="农林卫视[1080][H264]" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E5%86%9C%E6%9E%97%E5%8D%AB%E8%A7%86.png" x-line="hd" group-title="卫视",农林卫视
-http://38.75.136.137:98/gslb/dsdqpub/snnl.m3u8?auth=testpub
-#EXTINF:-1 tvg-name="甘肃卫视[720][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/甘肃卫视.png" x-line="hd" group-title="卫视",甘肃卫视
-http://173.208.212.130:8181/720p/gswshd.m3u8
-#EXTINF:-1 tvg-name="甘肃卫视[720][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/甘肃卫视.png" x-line="net" group-title="卫视",甘肃卫视
-https://live.gstv.com.cn/live/oxfhvoy.m3u8
-#EXTINF:-1 tvg-name="青海卫视[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/青海卫视.png" x-line="hd" group-title="卫视",青海卫视
-http://192.151.150.154/live/qhws.m3u8
-#EXTINF:-1 tvg-name="宁夏卫视[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/宁夏卫视.png" x-line="hd" group-title="卫视",宁夏卫视
-http://63.141.230.178:82/gslb/zbdq5.m3u8?id=nxws
+#EXTINF:-1 tvg-name="农林卫视[720][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/农林卫视.png" x-line="hd" group-title="卫视",农林卫视
+http://173.208.212.130:8181/1080p/snnl.m3u8
+#EXTINF:-1 tvg-name="农林卫视[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/农林卫视.png" x-line="net" group-title="卫视",农林卫视
+http://sagrad.org:8181/3m1080p/snnl.m3u8
+#EXTINF:-1 tvg-name="甘肃卫视[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/甘肃卫视.png" x-line="hd" group-title="卫视",甘肃卫视
+http://192.151.150.154/live/gswshd.m3u8
+#EXTINF:-1 tvg-name="甘肃卫视[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/甘肃卫视.png" x-line="net" group-title="卫视",甘肃卫视
+http://sagrad.org:8181/3m1080p/gsws.m3u8
+#EXTINF:-1 tvg-name="青海卫视[720][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/青海卫视.png" x-line="hd" group-title="卫视",青海卫视
+http://38.75.136.137:98/gslb/dsdqbv/qhws.m3u8?auth=test20251009
+#EXTINF:-1 tvg-name="宁夏卫视[720][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/宁夏卫视.png" x-line="hd" group-title="卫视",宁夏卫视
+http://107.150.60.122/live/nxws.m3u8
 #EXTINF:-1 tvg-name="兵团卫视[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/兵团卫视.png" x-line="hd" group-title="卫视",兵团卫视
-http://221.7.175.154:8445/tsfile/live/0115_1.m3u8?key=txiptv&playlive=1&authid=0
+http://192.151.150.154/live/btws.m3u8
 #EXTINF:-1 tvg-name="人间卫视[720][H264]" tvg-logo="https://gitee.com/suxuang/TVlogo/raw/main/img/BLTV.png" x-line="hd" group-title="卫视",人间卫视
 http://61.216.67.119:1935/bltvhd/bltv1/chunklist_w1266569526.m3u
 #EXTINF:-1 tvg-name="人间卫视[720][H264]" tvg-logo="https://gitee.com/suxuang/TVlogo/raw/main/img/BLTV.png" x-line="net" group-title="卫视",人间卫视
 https://5ddce30eb4b55.streamlock.net/bltvhd/bltv1/chunklist_w511254805.m3u8
-#EXTINF:-1 tvg-name="三沙卫视[1080][H264]" tvg-logo="https://gitee.com/qttv/tv/raw/master/logo/三沙卫视.png" x-line="hd" group-title="卫视",三沙卫视
-http://192.151.150.154/live/ssws.m3u8
+#EXTINF:-1 tvg-name="三沙卫视[720][H264]" tvg-logo="https://gitee.com/qttv/tv/raw/master/logo/三沙卫视.png" x-line="hd" group-title="卫视",三沙卫视
+https://livessws.hnntv.cn/live/ssws_260111hnntv.m3u8
+#EXTINF:-1 tvg-name="东方卫视4K[1080][H264]" tvg-logo="https://tb.zbds.top/logo/东方卫视4K.png" x-line="hd" group-title="卫视",东方卫视4K
+https://bp-resource-dfl.bestv.cn/148/3/video.m3u8
 #EXTINF:-1 tvg-name="东森美洲卫视[1080][H264]" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/%E4%B8%9C%E6%A3%AE%E7%BE%8E%E6%B4%B2%E5%8D%AB%E8%A7%86.png" x-line="hd" group-title="卫视",东森美洲卫视
-http://38.64.72.148/hls/modn/list/2015/playlist.m3u8
-#EXTINF:-1 tvg-name="凤凰卫视[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/凤凰卫视台.png" x-line="hd" group-title="卫视",凤凰卫视
-http://221.7.175.154:8445/tsfile/live/1020_1.m3u8?key=txiptv&playlive=1&authid=0
+http://38.64.72.148:80/hls/modn/list/2015/chunklist0.m3u8
+#EXTINF:-1 tvg-name="康巴卫视[1080][H264]" tvg-logo="https://raw.githubusercontent.com/fanmingming/live/main/tv/康巴卫视.png" x-line="hd" group-title="卫视",康巴卫视
+http://110.185.237.164:8888/hls/30/index.m3u8
 #EXTINF:-1 tvg-name="凤凰中文[720][H264][FLV]" http-user-agent="iPhone" x-line="hd" group-title="凤凰",凤凰中文
 http://101.35.240.114:88/phenix.php?id=fhzw
 #EXTINF:-1 tvg-name="凤凰资讯[1080][H264]" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/凤凰资讯台.png" x-line="hd" group-title="凤凰",凤凰资讯
