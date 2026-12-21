@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21 13:58 UTC",
+  "generated_at": "2026-12-21 23:58 UTC",
   "results": {
     "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-1-HQ/G_CCTV-1-HQ.m3u8": {
       "alive": true,
@@ -398,7 +398,7 @@
     },
     "http://101.35.240.114:88/phenix.php?id=fhzw": {
       "alive": false,
-      "consecutive_dead": 1,
+      "consecutive_dead": 2,
       "last_alive_at": "2026-12-21"
     },
     "http://221.7.175.154:8445/tsfile/live/1021_1.m3u8?key=txiptv&playlive=1&authid=0": {
@@ -407,9 +407,9 @@
       "last_alive_at": "2026-12-20"
     },
     "http://101.35.240.114:88/phenix.php?id=fhhk": {
-      "alive": false,
-      "consecutive_dead": 2,
-      "last_alive_at": "2026-12-20"
+      "alive": true,
+      "consecutive_dead": 0,
+      "last_alive_at": "2026-12-21"
     },
     "http://45.192.97.170:8880/play/265869.m3u8": {
       "alive": true,
