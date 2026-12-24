@@ -498,54 +498,35 @@ def measure_kbps(url: str, ua: str = None) -> int:
                 pass
 
 
-def normalize_logo(url):
-    """归一台标 URL 域名：live.fanmingming.com → live.fanmingming.cn。
-
-    fanmingming/live 的 itv.m3u 上游给的 tvg-logo 挂在 live.fanmingming.com
-    （GitHub Pages，大陆常连不上）；同仓库另有 live.fanmingming.cn
-    （Cloudflare Pages，大陆可达）。目标用户在大陆 TV 端，进入条目前统一换到
-    .cn，其余域名不动。
-    """
-    if url and "live.fanmingming.com" in url:
-        return url.replace("live.fanmingming.com", "live.fanmingming.cn")
-    return url
-
-
-# suxuang gitee 图床 2026-12-24 实测整账号被封（logo 与 TVlogo 两仓所有文件
-# 均 423 "Repository has been blocked"），台标全部失效 → 重映射到 CCSH/IPTV
-# 图床（gh-proxy 包裹的 GitHub raw，大陆可达；清单里已有两条同款 URL 在用）。
-# 映射后逐名 HEAD 验证 46 直映/去4K + 3 特例全 200。
-DEAD_LOGO_HOST = "gitee.com/suxuang/"
-CCSH_LOGO_BASE = "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/"
-# 特例：suxuang 文件名与 CCSH 文件名不同名
-LOGO_NAME_SPECIAL = {"CCTV4K": "CCTV4", "凤凰卫视台": "凤凰卫视", "BLTV": "人间卫视"}
-# 整串特例：非 suxuang 的死图单点替补
-LOGO_URL_SPECIAL = {
-    # zbds 图床仅此一张 2026-12-24 实测 404（同床 CGTN阿语 200），替补 CCSH 普通东方卫视台标
-    "https://tb.zbds.top/logo/东方卫视4K.png":
-        CCSH_LOGO_BASE + "%E4%B8%9C%E6%96%B9%E5%8D%AB%E8%A7%86.png",
+# 台标统一走自家库（2026-12-24）：本仓 logos/ 目录是 fanmingming/live tv/ 的全量
+# 备份（929 张 / 5.4MB 128色 png，自 MyTVB 主仓搬入，清单与台标同仓自包含）。
+# 当日决策链：suxuang gitee 图床整账号被封（logo/TVlogo 两仓全 423，清单 48 个
+# 台标全死）→ 先重映射第三方 CCSH/IPTV 图床；但公共代理 ghfast.top 同日实测全网
+# NXDOMAIN（8.8.8.8 亦查无此域，MyTVB 主仓 logos/ 原挂它）且第三方仓随时可能步
+# suxuang 后尘 → 最终一律按频道名切本仓库，gh-proxy 包裹 raw（大陆可达，实测
+# 0.47s）。61 频道 55 直查命中，6 缺口替补（2026-12-24 逐名核对）：
+OWN_LOGO_BASE = "https://gh-proxy.com/https://raw.githubusercontent.com/qianxuntudou-ops/MyTVB-live-sources/main/logos/"
+OWN_LOGO_ALIASES = {
+    "CGTN Documentary": "CGTNDoc",
+    "东方卫视4K": "东方卫视",
+    "凤凰卫视": "凤凰中文",
+    "凤凰香港": "凤凰卫视香港台",
+    "央视文化精品": "文化精品",
+    "浙江卫视4K": "浙江卫视",
 }
 
 
-def remap_logo_url(url):
-    """把已被封禁的 suxuang gitee 台标 URL 重映射到 CCSH 图床。
+def own_logo_url(channel):
+    """频道名 → 自家 logos/ 台标 URL；一律覆盖上游自带 logo，不再依赖外部图床。
 
-    suxuang 的 mylogo/img 按「频道名.png」归档，普通频道混入「XX卫视4K.png」命名
-    （issue#206 用户反馈央4台标显示「超高清」即 CCTV4K.png 所致）；CCSH 按普通
-    频道名归档 → 映射时去 4K 后缀（CCTV4K→CCTV4 为特例）。
+    文件名走 URL 编码：CCTV5+ 的 + 必须编成 %2B（裸 + 在 URL 语义是空格），
+    中文按 UTF-8 percent-encode（raw/github 均接受）。库内无图的频道由 app
+    加载失败隐藏台标兜底（与 CctvChannelLogo 同策略）。
     """
-    if not url:
-        return url
-    if url in LOGO_URL_SPECIAL:
-        return LOGO_URL_SPECIAL[url]
-    if DEAD_LOGO_HOST not in url:
-        return url
-    m = re.search(r"/(?:mylogo|img)/([^/]+\.png)$", url)
-    if not m:
-        return url
-    name = m.group(1)[:-4]
-    name = LOGO_NAME_SPECIAL.get(name) or (name[:-2] if name.endswith("4K") else name)
-    return CCSH_LOGO_BASE + urllib.parse.quote(name) + ".png"
+    if not channel:
+        return None
+    name = OWN_LOGO_ALIASES.get(channel, channel)
+    return OWN_LOGO_BASE + urllib.parse.quote(name) + ".png"
 
 
 def parse_plain_m3u8(text: str, group: str):
@@ -594,10 +575,10 @@ def parse_plain_m3u8(text: str, group: str):
                 "rt_ms": 9999,
                 # 上游声明的 UA（如凤凰官方 FLV 需 iPhone UA）探测与输出都要带
                 "ua": ua_m.group(1) if ua_m else None,
-                # 上游声明的台标（itv.m3u 带 tvg-logo）；同频道统一取第一个非空值（见 main）
-                # fanmingming 域名归一到大陆可达的 .cn（见 normalize_logo）；
-                # suxuang 死图床重映射到 CCSH（见 remap_logo_url）
-                "logo": remap_logo_url(normalize_logo(m_logo.group(1) if m_logo else "")) or None,
+                # 台标一律按频道名映射自家 logos/ 库（见 own_logo_url）——上游自带的
+                # tvg-logo（suxuang 已封/zbds 个例死/fanmingming 外部站）不再透传，
+                # 输出单一来源自家仓，抗第三方图床生死
+                "logo": own_logo_url(name),
                 # 标题剥出 HEVC 时的声明 codec（与探测结果同字段，输出 [HEVC] 复用）
                 "codec": declared_codec,
                 # 上游分组名只留作点播过滤判断，不参与输出分组（输出统一重新归类）
