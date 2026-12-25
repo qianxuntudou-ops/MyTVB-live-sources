@@ -566,9 +566,10 @@ def parse_plain_m3u8(text: str, group: str):
                 # CCTV-5+体育赛事 类台的 tvg-name 可能被上游错标成 CCTV5：
                 # 标题归一含 5+ 时以标题归一结果为准（仅此特判，不做通用标题优先）
                 channel = title_norm
+            name = clean_name(re.sub(r"\[[^\]]*\]", "", raw).strip() or title)
             pending = {
                 "raw": raw,
-                "name": clean_name(re.sub(r"\[[^\]]*\]", "", raw).strip() or title),
+                "name": name,
                 "channel": channel,
                 "height": int(res.group(1)) if res else 0,
                 "verified": True,
