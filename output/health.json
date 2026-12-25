@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25 12:55 UTC",
+  "generated_at": "2026-12-25 22:22 UTC",
   "results": {
     "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-1-HQ/G_CCTV-1-HQ.m3u8": {
       "alive": true,
@@ -398,7 +398,7 @@
     },
     "http://101.35.240.114:88/phenix.php?id=fhzw": {
       "alive": false,
-      "consecutive_dead": 1,
+      "consecutive_dead": 2,
       "last_alive_at": "2026-12-25"
     },
     "http://221.7.175.154:8445/tsfile/live/1021_1.m3u8?key=txiptv&playlive=1&authid=0": {
@@ -408,7 +408,7 @@
     },
     "http://101.35.240.114:88/phenix.php?id=fhhk": {
       "alive": false,
-      "consecutive_dead": 1,
+      "consecutive_dead": 2,
       "last_alive_at": "2026-12-25"
     },
     "http://45.192.97.170:8880/play/265869.m3u8": {
@@ -742,8 +742,8 @@
       "last_alive_at": "2026-12-25"
     },
     "http://112.123.243.37:50085/tsfile/live/0013_1.m3u8?key=txiptv&playlive=0&authid=0": {
-      "alive": true,
-      "consecutive_dead": 0,
+      "alive": false,
+      "consecutive_dead": 1,
       "last_alive_at": "2026-12-25"
     },
     "http://112.123.243.37:50085/tsfile/live/0014_1.m3u8?key=txiptv&playlive=0&authid=0": {
@@ -977,8 +977,8 @@
       "last_alive_at": "2026-12-21"
     },
     "http://112.123.243.37:50085/tsfile/live/0004_1.m3u8?key=txiptv&playlive=0&authid=0": {
-      "alive": true,
-      "consecutive_dead": 0,
+      "alive": false,
+      "consecutive_dead": 1,
       "last_alive_at": "2026-12-25"
     },
     "http://114.241.110.52:85/tsfile/live/5/1005_1.m3u8?key=txiptv": {
@@ -992,8 +992,8 @@
       "last_alive_at": "2026-12-25"
     },
     "http://112.123.243.37:50085/tsfile/live/0012_1.m3u8?key=txiptv&playlive=0&authid=0": {
-      "alive": true,
-      "consecutive_dead": 0,
+      "alive": false,
+      "consecutive_dead": 1,
       "last_alive_at": "2026-12-25"
     },
     "http://45.192.97.170:8880/play/265878.m3u8": {
@@ -1362,8 +1362,8 @@
       "last_alive_at": "2026-12-23"
     },
     "http://112.123.243.37:50085/tsfile/live/0016_1.m3u8?key=txiptv&playlive=0&authid=0": {
-      "alive": true,
-      "consecutive_dead": 0,
+      "alive": false,
+      "consecutive_dead": 1,
       "last_alive_at": "2026-12-25"
     },
     "http://173.208.212.130:8181/720p/ysjp.m3u8": {
