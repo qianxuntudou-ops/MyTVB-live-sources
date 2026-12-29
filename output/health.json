@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29 14:23 UTC",
+  "generated_at": "2026-12-29 22:58 UTC",
   "results": {
     "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-1-HQ/G_CCTV-1-HQ.m3u8": {
       "alive": true,
@@ -187,9 +187,9 @@
       "last_alive_at": "2026-12-29"
     },
     "http://srs.iyb983.cn/video/CYS/index.m3u8": {
-      "alive": false,
-      "consecutive_dead": 1,
-      "last_alive_at": "2026-12-27"
+      "alive": true,
+      "consecutive_dead": 0,
+      "last_alive_at": "2026-12-29"
     },
     "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_DONGFANG-HQ/G_DONGFANG-HQ.m3u8": {
       "alive": true,
@@ -408,7 +408,7 @@
     },
     "http://101.35.240.114:88/phenix.php?id=fhhk": {
       "alive": false,
-      "consecutive_dead": 1,
+      "consecutive_dead": 2,
       "last_alive_at": "2026-12-29"
     },
     "http://45.192.97.170:8880/play/265869.m3u8": {
