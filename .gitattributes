@@ -1,0 +1,3 @@
+# shell 脚本必须保持 LF：Windows 下 core.autocrlf=true 会在 Git 重写工作区时把 *.sh 改成 CRLF，
+# bash 遇到 CRLF 报 $'\r': command not found，local_daily.sh / local_radio.sh 会直接跑不起来。
+*.sh text eol=lf
