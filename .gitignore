@@ -1,3 +1,9 @@
 # 本地审计截图档案(~50MB,仅人工核对台标用;结论在 output/audit_result.json)
 output/audit/
 *.bak-*
+# 本机每日筛选脚本日志(scripts/local_daily.sh 追加写入)
+output/local_daily.log
+# 本机电台巡检脚本日志(scripts/local_radio.sh 追加写入)
+output/local_radio.log
+# Python 字节码缓存
+scripts/__pycache__/
